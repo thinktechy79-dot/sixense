@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.pt
+*.pth
+*.onnx
+*.h5
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+
+# Datasets & temp audio
+data/
+*.wav
+*.mp3
+*.flac
+.DS_Store
