@@ -1,16 +1,32 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Upload, Mic, Square, FileAudio } from 'lucide-react';
+import { Upload, Mic, Square, FileAudio, X } from 'lucide-react';
 
-export default function AudioInput({ onAudioReady, acceptsMultichannel = false }) {
+const formatFileSize = (size) => {
+  if (size < 1024 * 1024) return `${Math.max(1, Math.round(size / 1024))} KB`;
+  return `${(size / (1024 * 1024)).toFixed(1)} MB`;
+};
+
+export default function AudioInput({
+  onAudioReady,
+  onAudioClear,
+  onError,
+  onSound,
+  onRecordingChange,
+  acceptsMultichannel = false,
+  disabled = false,
+}) {
   const [isRecording, setIsRecording] = useState(false);
   const [fileName, setFileName] = useState('');
+  const [fileSize, setFileSize] = useState(0);
   const [audioUrl, setAudioUrl] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
   const mediaRecorderRef = useRef(null);
   const streamRef = useRef(null);
   const chunksRef = useRef([]);
 
   const emitAudio = (file, objectUrl) => {
     setFileName(file.name);
+    setFileSize(file.size);
     setAudioUrl((prevUrl) => {
       if (prevUrl) URL.revokeObjectURL(prevUrl);
       return objectUrl;
@@ -23,17 +39,35 @@ export default function AudioInput({ onAudioReady, acceptsMultichannel = false }
     }
   };
 
-  const handleFileUpload = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const handleSelectedFile = (file) => {
+    if (!file || disabled) return;
     const url = URL.createObjectURL(file);
     emitAudio(file, url);
+    onSound?.('upload');
+  };
+
+  const handleFileUpload = (e) => {
+    handleSelectedFile(e.target.files?.[0]);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+    if (disabled) return;
+    handleSelectedFile(e.dataTransfer.files?.[0]);
+  };
+
+  const clearAudio = () => {
+    setFileName('');
+    setFileSize(0);
+    setAudioUrl(null);
+    onAudioClear?.();
   };
 
   const startRecording = async () => {
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert('Microphone recording is not supported in this browser/context.');
+        onError?.('Microphone recording is not supported in this browser. Try uploading an audio file instead.');
         return;
       }
 
@@ -75,8 +109,15 @@ export default function AudioInput({ onAudioReady, acceptsMultichannel = false }
       mediaRecorderRef.current = recorder;
       recorder.start();
       setIsRecording(true);
+      onRecordingChange?.(true);
+      onSound?.('record');
     } catch (err) {
-      alert('Microphone access denied or unavailable: ' + err.message);
+      const message = err instanceof Error ? err.message : 'Microphone access was denied or unavailable.';
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+      }
+      onError?.(`Microphone access failed: ${message}`);
     }
   };
 
@@ -84,6 +125,8 @@ export default function AudioInput({ onAudioReady, acceptsMultichannel = false }
     if (mediaRecorderRef.current && isRecording) {
       mediaRecorderRef.current.stop();
       setIsRecording(false);
+      onRecordingChange?.(false);
+      onSound?.('stop');
     }
   };
 
@@ -97,58 +140,65 @@ export default function AudioInput({ onAudioReady, acceptsMultichannel = false }
   }, [audioUrl]);
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="audio-card">
+      <div className="audio-heading">
         <div>
-          <h3 className="text-sm font-semibold text-slate-200">Audio Input</h3>
-          <p className="text-xs text-slate-400">
-            {acceptsMultichannel
-              ? 'Upload a multichannel WAV recording (microphone array) for spatial estimation.'
-              : 'Upload an audio file (.wav, .mp3, .flac, .ogg) or record directly from your microphone.'}
-          </p>
+          <span className="eyebrow">Audio input</span>
+          <h3>Add an audio clip</h3>
         </div>
+        <span className="format-chip">{acceptsMultichannel ? 'MULTICHANNEL' : 'AUDIO'}</span>
+      </div>
 
-        <div className="flex items-center gap-2">
-          <label className="cursor-pointer inline-flex items-center gap-2 rounded-lg bg-slate-800 hover:bg-slate-700 px-3.5 py-2 text-xs font-medium text-slate-200 transition">
-            <Upload className="w-4 h-4 text-indigo-400" />
-            <span>Upload File</span>
-            <input
-              type="file"
-              accept="audio/*"
-              onChange={handleFileUpload}
-              className="hidden"
-            />
-          </label>
+      <label
+        className={`upload-zone ${isDragging ? 'dragging' : ''} ${disabled ? 'disabled' : ''}`}
+        onDragOver={(e) => {
+          e.preventDefault();
+          if (!disabled) setIsDragging(true);
+        }}
+        onDragLeave={() => setIsDragging(false)}
+        onDrop={handleDrop}
+      >
+        <input
+          type="file"
+          accept="audio/*"
+          onChange={handleFileUpload}
+          className="sr-only"
+          disabled={disabled}
+        />
+        <span className="upload-icon"><Upload className="w-5 h-5" /></span>
+        <span className="upload-copy">
+          <strong>Drop a file here, or browse</strong>
+          <small>{acceptsMultichannel ? 'WAV · multichannel recommended' : 'WAV, MP3, FLAC or OGG'}</small>
+        </span>
+      </label>
 
-          {!isRecording ? (
-            <button
-              type="button"
-              onClick={startRecording}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-3.5 py-2 text-xs font-medium text-white transition"
-            >
-              <Mic className="w-4 h-4" />
-              <span>Record Mic</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={stopRecording}
-              className="inline-flex items-center gap-2 rounded-lg bg-rose-600 hover:bg-rose-500 px-3.5 py-2 text-xs font-medium text-white animate-pulse transition"
-            >
-              <Square className="w-4 h-4" />
-              <span>Stop</span>
-            </button>
-          )}
-        </div>
+      <div className="record-row">
+        <span className="record-label">Or capture live</span>
+        {!isRecording ? (
+          <button type="button" onClick={startRecording} className="record-button" disabled={disabled}>
+            <Mic className="w-4 h-4" />
+            <span>Record microphone</span>
+          </button>
+        ) : (
+          <button type="button" onClick={stopRecording} className="record-button recording" disabled={disabled}>
+            <Square className="w-4 h-4 fill-current" />
+            <span>Stop recording</span>
+          </button>
+        )}
       </div>
 
       {fileName && (
-        <div className="rounded-lg bg-slate-950/80 border border-slate-800 p-3 space-y-2">
-          <div className="flex items-center gap-2 text-xs text-slate-300">
-            <FileAudio className="w-4 h-4 text-emerald-400" />
-            <span className="font-mono truncate">{fileName}</span>
+        <div className="selected-file">
+          <div className="file-meta">
+            <FileAudio className="w-4 h-4" />
+            <span>{fileName}</span>
+            <small>{formatFileSize(fileSize)}</small>
+            <span className="ready-badge">READY</span>
+            <button type="button" className="clear-audio" onClick={clearAudio} disabled={disabled} aria-label="Remove selected audio" title="Remove audio">
+              <X className="w-4 h-4" />
+            </button>
           </div>
-          {audioUrl && <audio controls src={audioUrl} className="w-full h-9" />}
+          {audioUrl && <audio controls src={audioUrl} />}
         </div>
       )}
     </div>

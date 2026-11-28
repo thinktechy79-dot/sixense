@@ -1,20 +1,55 @@
 import React, { useState } from 'react';
-import { AudioWaveform, Play, Loader2, User } from 'lucide-react';
+import {
+  Activity,
+  Baby,
+  BrainCircuit,
+  ChevronRight,
+  Disc3,
+  Loader2,
+  MapPin,
+  Mic2,
+  Play,
+  ShieldCheck,
+  Sparkles,
+  Siren,
+  User,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import { SIXENSE_TOOLS } from './toolsConfig';
 import AudioInput from './components/AudioInput';
 import ResultCard from './components/ResultCard';
+import { playUiSound } from './soundEffects';
 
 export default function App() {
   const [selectedTool, setSelectedTool] = useState(SIXENSE_TOOLS[0]);
   const [audioFile, setAudioFile] = useState(null);
+  const [isRecording, setIsRecording] = useState(false);
   const [referenceText, setReferenceText] = useState(
     'The quick brown fox jumps over the lazy dog.'
   );
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+
+  const playSound = (type) => {
+    if (soundEnabled) playUiSound(type);
+  };
+
+  const toolIcons = {
+    street_sounds: Siren,
+    deepfake: ShieldCheck,
+    baby_audio: Baby,
+    emotion: Activity,
+    localization: MapPin,
+    music_transcription: Disc3,
+    pronunciation: Mic2,
+  };
+  const ActiveIcon = toolIcons[selectedTool.id] || BrainCircuit;
 
   const handleSelectTool = (tool) => {
+    playSound('select');
     setSelectedTool(tool);
     setResult(null);
     setError(null);
@@ -22,6 +57,13 @@ export default function App() {
 
   const handleAudioReady = (file) => {
     setAudioFile(file);
+    setResult(null);
+    setError(null);
+  };
+
+  const handleAudioClear = () => {
+    setAudioFile(null);
+    setResult(null);
     setError(null);
   };
 
@@ -30,8 +72,13 @@ export default function App() {
       setError('Please upload or record an audio clip first.');
       return;
     }
+    if (selectedTool.needsReferenceText && !referenceText.trim()) {
+      setError('Enter a reference sentence before running the pronunciation coach.');
+      return;
+    }
 
     setLoading(true);
+    playSound('start');
     setError(null);
     setResult(null);
 
@@ -54,129 +101,204 @@ export default function App() {
 
       const data = await response.json();
       setResult(data);
+      playSound('success');
     } catch (err) {
-      setError(err.message);
+      setError(err instanceof Error ? err.message : 'Analysis failed. Please try again.');
+      playSound('error');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Header */}
-      <header className="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-10">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-indigo-600/20 border border-indigo-500/30">
-              <AudioWaveform className="w-6 h-6 text-indigo-400" />
-            </div>
-            <div>
-              <h1 className="text-lg font-bold tracking-tight text-white">SIXENSE</h1>
-              <p className="text-xs text-slate-400">
-                AI-Powered Smart Audio Intelligence Suite
-              </p>
-            </div>
-          </div>
-          <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-            Team SIXENSE • SIC Capstone
-          </span>
+    <div className="app-shell">
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+
+      <header className="topbar">
+        <a className="brand" href="/" aria-label="SIXENSE home">
+          <span className="brand-mark"><Sparkles className="w-5 h-5" /></span>
+          <span className="brand-name">SIXENSE</span>
+        </a>
+        <div className="topbar-status">
+          <span className="status-dot" />
+          <span>AI systems online</span>
+          <span className="status-divider" />
+          <span className="status-team">SIC Capstone</span>
         </div>
+        <button
+          type="button"
+          className={`sound-toggle ${soundEnabled ? 'is-on' : ''}`}
+          onClick={() => {
+            const enabled = !soundEnabled;
+            setSoundEnabled(enabled);
+            if (enabled) playUiSound('toggle');
+          }}
+          aria-pressed={soundEnabled}
+          aria-label={`Turn interface sounds ${soundEnabled ? 'off' : 'on'}`}
+          title={`Interface sounds ${soundEnabled ? 'on' : 'off'}`}
+        >
+          {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+          <span>Sound {soundEnabled ? 'on' : 'off'}</span>
+        </button>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Sidebar Tool Selector */}
-        <aside className="lg:col-span-4 space-y-2">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400 px-1 mb-2">
-            Select Audio Intelligence Tool (7)
-          </h2>
-          {SIXENSE_TOOLS.map((tool) => {
-            const active = tool.id === selectedTool.id;
-            return (
-              <button
-                key={tool.id}
-                type="button"
-                onClick={() => handleSelectTool(tool)}
-                className={`w-full text-left rounded-xl p-3.5 border transition ${
-                  active
-                    ? 'bg-indigo-600/15 border-indigo-500 text-white'
-                    : 'bg-slate-900/50 border-slate-800/80 text-slate-300 hover:bg-slate-900 hover:border-slate-700'
-                }`}
-              >
-                <div className="font-semibold text-sm">{tool.name}</div>
-                <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-1">
-                  <User className="w-3 h-3" />
-                  <span>{tool.owner}</span>
-                </div>
-              </button>
-            );
-          })}
+      <main className="dashboard">
+        <aside className="tool-panel">
+          <div className="panel-heading">
+            <div>
+              <span className="eyebrow">Intelligence suite</span>
+              <h2>Audio models</h2>
+            </div>
+            <span className="count-badge">07</span>
+          </div>
+
+          <nav className="tool-list" aria-label="Audio intelligence tools">
+            {SIXENSE_TOOLS.map((tool) => {
+              const active = tool.id === selectedTool.id;
+              const ToolIcon = toolIcons[tool.id] || BrainCircuit;
+              return (
+                <button
+                  key={tool.id}
+                  type="button"
+                  onClick={() => handleSelectTool(tool)}
+                  className={`tool-item ${active ? 'active' : ''}`}
+                  aria-current={active ? 'page' : undefined}
+                  disabled={loading}
+                >
+                  <span className="tool-icon"><ToolIcon className="w-5 h-5" /></span>
+                  <span className="tool-copy">
+                    <strong>{tool.name}</strong>
+                    <small>{tool.owner}</small>
+                  </span>
+                  <ChevronRight className="tool-arrow w-4 h-4" />
+                </button>
+              );
+            })}
+          </nav>
         </aside>
 
-        {/* Active Workspace */}
-        <section className="lg:col-span-8 space-y-5">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-xl font-bold text-white">{selectedTool.name}</h2>
-              <span className="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 text-indigo-300">
-                /api/predict/{selectedTool.id}
-              </span>
+        <section className="workspace">
+          <div className="workspace-header">
+            <div className="active-model">
+              <span className="active-icon"><ActiveIcon className="w-6 h-6" /></span>
+              <div>
+                <span className="eyebrow">Active model</span>
+                <h1>{selectedTool.name}</h1>
+              </div>
             </div>
-            <p className="text-sm text-slate-300 mt-2">{selectedTool.description}</p>
-            <p className="text-xs text-slate-400 mt-2">
-              Module Owner:{' '}
-              <span className="text-slate-200 font-medium">{selectedTool.owner}</span>
-            </p>
+            <div className="owner-chip">
+              <User className="w-3.5 h-3.5" />
+              <span>{selectedTool.owner}</span>
+            </div>
           </div>
 
-          {selectedTool.needsReferenceText && (
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-2">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Target Reference Sentence (for Pronunciation Coach)
-              </label>
-              <input
-                type="text"
-                value={referenceText}
-                onChange={(e) => setReferenceText(e.target.value)}
-                className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
-                placeholder="Enter the phrase you are practicing..."
-              />
-            </div>
-          )}
+          <p className="model-description">{selectedTool.description}</p>
 
-          <AudioInput
-            onAudioReady={handleAudioReady}
-            acceptsMultichannel={selectedTool.acceptsMultichannel}
-          />
+          <ol className="workflow" aria-label="Analysis steps">
+            <li className="workflow-step complete">
+              <span className="workflow-number">01</span>
+              <span>Choose a model</span>
+            </li>
+            <li className={`workflow-step ${audioFile ? 'complete' : 'current'}`}>
+              <span className="workflow-number">02</span>
+              <span>Add audio</span>
+            </li>
+            <li className={`workflow-step ${result ? 'complete' : audioFile ? 'current' : ''}`}>
+              <span className="workflow-number">03</span>
+              <span>Get insights</span>
+            </li>
+          </ol>
 
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={handleAnalyze}
-              disabled={loading || !audioFile}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed px-5 py-2.5 text-sm font-semibold text-white transition"
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Running Inference...</span>
-                </>
-              ) : (
-                <>
-                  <Play className="w-4 h-4" />
-                  <span>Run {selectedTool.name}</span>
-                </>
+          <div className="workspace-grid">
+            <div className="control-stack">
+              {selectedTool.needsReferenceText && (
+                <div className="reference-card">
+                  <label htmlFor="reference-text">Target reference sentence</label>
+                  <input
+                    id="reference-text"
+                    type="text"
+                    value={referenceText}
+                    onChange={(e) => setReferenceText(e.target.value)}
+                    placeholder="Enter the phrase you are practicing..."
+                    disabled={loading}
+                  />
+                  <small className="field-hint">The model will compare your recording with this phrase.</small>
+                </div>
               )}
-            </button>
-          </div>
 
-          {error && (
-            <div className="rounded-xl border border-rose-800 bg-rose-950/50 p-4 text-sm text-rose-300">
-              {error}
+              <AudioInput
+                onAudioReady={handleAudioReady}
+                onAudioClear={handleAudioClear}
+                onError={setError}
+                onRecordingChange={setIsRecording}
+                acceptsMultichannel={selectedTool.acceptsMultichannel}
+                onSound={playSound}
+                disabled={loading}
+              />
+
+              {error && <div className="error-card" role="alert">{error}</div>}
+
+              <button
+                type="button"
+                onClick={handleAnalyze}
+                disabled={loading || isRecording || !audioFile}
+                className="analyze-button"
+                aria-live="polite"
+                aria-describedby="analysis-hint"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <span>Running analysis</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-5 h-5 fill-current" />
+                    <span>Run analysis</span>
+                    <span className="button-key">↵</span>
+                  </>
+                )}
+              </button>
+              <p className="action-hint" id="analysis-hint">
+                {isRecording
+                  ? 'Stop your recording to continue.'
+                  : !audioFile
+                    ? 'Add an audio clip above to enable analysis.'
+                    : selectedTool.needsReferenceText && !referenceText.trim()
+                      ? 'Enter a target sentence before running this model.'
+                      : 'Your audio stays in this session and is sent only when you run analysis.'}
+              </p>
             </div>
-          )}
 
-          <ResultCard result={result} />
+            <aside className="result-column">
+              <ResultCard result={result} />
+              {!result && (
+                <div className="empty-result">
+                  <div className="empty-visual">
+                    <svg className="sonar-art" viewBox="0 0 180 140" role="presentation">
+                      <defs>
+                        <linearGradient id="sonar-gradient" x1="0" y1="1" x2="1" y2="0">
+                          <stop offset="0" stopColor="#9ebbaa" stopOpacity="0" />
+                          <stop offset="1" stopColor="#9ebbaa" stopOpacity=".5" />
+                        </linearGradient>
+                      </defs>
+                      <circle className="sonar-ring ring-one" cx="90" cy="70" r="52" />
+                      <circle className="sonar-ring ring-two" cx="90" cy="70" r="37" />
+                      <circle className="sonar-ring ring-three" cx="90" cy="70" r="22" />
+                      <path className="sonar-sweep" d="M90 70 L129 38 A52 52 0 0 1 140 70 Z" />
+                      <circle className="sonar-ping ping-one" cx="123" cy="52" r="3" />
+                      <circle className="sonar-ping ping-two" cx="64" cy="93" r="2.5" />
+                      <path className="sonar-wave" d="M69 70h7l4-12 8 24 7-19 6 14 4-7h7" />
+                    </svg>
+                  </div>
+                  <span className="eyebrow">Waiting for input</span>
+                  <h3>Your insight will appear here</h3>
+                  <p>Upload or record audio, then run the selected model.</p>
+                </div>
+              )}
+            </aside>
+          </div>
         </section>
       </main>
     </div>
