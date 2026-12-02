@@ -39,3 +39,7 @@ def load_and_preprocess(
         audio = audio[0]
 
     return audio, sr
+
+
+# main.py imports this name; keep both names working.
+load_audio_bytes = load_and_preprocess
