@@ -1,0 +1,37 @@
+{
+  "backbone": "Cnn14_16k",
+  "head": "weights/street_head.npz",
+  "gate": "weights/street_gate.npz",
+  "window_s": 4.0,
+  "hop_s": 2.0,
+  "max_duration_s": 60,
+  "silence_dbfs": -80.0,
+  "quiet_warning_dbfs": -60.0,
+  "display_names": {
+    "air_conditioner": "Air Conditioner",
+    "car_horn": "Car Horn",
+    "children_playing": "Children Playing",
+    "dog_bark": "Dog Bark",
+    "drilling": "Drilling",
+    "engine_idling": "Engine Idling",
+    "gun_shot": "Gun Shot",
+    "jackhammer": "Jackhammer",
+    "siren": "Siren (Emergency Vehicle)",
+    "street_music": "Street Music"
+  },
+  "safety_levels": {
+    "siren": "alert",
+    "car_horn": "alert",
+    "gun_shot": "alert",
+    "engine_idling": "caution",
+    "dog_bark": "caution",
+    "jackhammer": "caution",
+    "drilling": "caution",
+    "children_playing": "info",
+    "street_music": "info",
+    "air_conditioner": "info"
+  },
+  "alarm_audioset_indices": [388, 310, 395, 399, 400],
+  "alarm_threshold": 0.3,
+  "also_heard_threshold": 0.2
+}

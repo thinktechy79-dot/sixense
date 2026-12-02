@@ -1,0 +1,90 @@
+{
+  "task": "baby_reason3",
+  "model": "L1_mfcc_rf",
+  "meta": {
+    "task": "baby_reason3",
+    "model": "L1_mfcc_rf",
+    "level": "1",
+    "family": "MFCC stats + random forest (500 trees)",
+    "chosen": {
+      "1": "1",
+      "2": "1",
+      "3": "1",
+      "4": "1",
+      "5": "1"
+    },
+    "final_hp": 1,
+    "train_seconds": 45.570620500002406,
+    "thresholds": {},
+    "final_threshold": null,
+    "params": 165020
+  },
+  "summary": {
+    "accuracy": {
+      "mean": 0.8361502881946915,
+      "std": 0.016796722846214262
+    },
+    "macro_f1": {
+      "mean": 0.3035576371808373,
+      "std": 0.0033389737250106005
+    },
+    "balanced_accuracy": {
+      "mean": 0.3333333333333333,
+      "std": 0.0
+    }
+  },
+  "pooled": {
+    "n": 457,
+    "accuracy": 0.8358862144420132,
+    "macro_f1": 0.30353595550258244,
+    "balanced_accuracy": 0.3333333333333333,
+    "per_class": {
+      "hungry": {
+        "precision": 0.8358862144420132,
+        "recall": 1.0,
+        "f1": 0.9106078665077473,
+        "support": 382
+      },
+      "pain_discomfort": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 51
+      },
+      "tired": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 24
+      }
+    },
+    "confusion": [
+      [
+        382,
+        0,
+        0
+      ],
+      [
+        51,
+        0,
+        0
+      ],
+      [
+        24,
+        0,
+        0
+      ]
+    ]
+  },
+  "clips": 457,
+  "baselines": {
+    "majority_macro_f1": {
+      "mean": 0.3035576371808373,
+      "std": 0.0033389737250106005
+    },
+    "stratified_random_macro_f1": {
+      "mean": 0.3301309377415148,
+      "std": 0.0037729002667137804
+    }
+  }
+}
