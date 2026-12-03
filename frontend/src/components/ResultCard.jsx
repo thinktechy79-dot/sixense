@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, AlertTriangle } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, FlaskConical } from 'lucide-react';
 
 export default function ResultCard({ result }) {
   if (!result) return null;
@@ -12,7 +12,9 @@ export default function ResultCard({ result }) {
         <div>
           <span className="eyebrow">Prediction result</span>
           <h3>
-            <CheckCircle2 className="w-5 h-5" />
+            {result.status === 'demo' || result.status === 'prototype'
+              ? <FlaskConical className="w-5 h-5" />
+              : <CheckCircle2 className="w-5 h-5" />}
             <span>{result.primary_label}</span>
           </h3>
         </div>

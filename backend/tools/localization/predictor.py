@@ -14,31 +14,51 @@ class SoundLocalizationTool(BaseAudioTool):
     requires_multichannel = True
 
     def load_model(self) -> None:
-        # TODO (Anthony-Charbel Rouhana Younes): Load your fine-tuned GCC-PHAT baseline + CRNN / SELDnet weights here.
+        # Member extension point: load optional SELDnet weights here.
         pass
 
     def predict(self, audio: np.ndarray, sample_rate: int, **kwargs) -> PredictionResult:
-        # TODO (Anthony-Charbel Rouhana Younes): Replace dummy response below with real model inference.
         num_channels = audio.shape[0] if audio.ndim == 2 else 1
         warnings = []
         if num_channels < 2:
             warnings.append(
                 "Mono audio detected; Sound Source Localization expects multichannel (>=2 ch) microphone-array audio."
             )
+            azimuth_deg, confidence = 0.0, 0.0
+        else:
+            left = np.asarray(audio[0], dtype=np.float32)
+            right = np.asarray(audio[1], dtype=np.float32)
+            n = 1 << (len(left) + len(right) - 1).bit_length()
+            f_left = np.fft.rfft(left, n=n)
+            f_right = np.fft.rfft(right, n=n)
+            cross = f_left * np.conj(f_right)
+            cross /= np.maximum(np.abs(cross), 1e-12)
+            correlation = np.fft.irfft(cross, n=n)
+            correlation = np.fft.fftshift(correlation)
+            lag = int(np.argmax(correlation) - n // 2)
+            speed_of_sound = 343.0
+            mic_spacing_m = 0.10
+            sin_theta = max(-1.0, min(1.0, (lag / sample_rate) * speed_of_sound / mic_spacing_m))
+            azimuth_deg = float(np.degrees(np.arcsin(sin_theta)))
+            peak = float(np.max(np.abs(correlation)))
+            confidence = min(0.95, max(0.1, 0.45 + peak * 0.05))
         return PredictionResult(
             tool=self.tool_name,
-            primary_label="Front-Right (+35° Azimuth, +10° Elevation)",
-            confidence=0.84,
+            status="demo",
+            primary_label=f"{abs(azimuth_deg):.1f} deg {'Right' if azimuth_deg > 0 else 'Left' if azimuth_deg < 0 else 'Center'}",
+            confidence=round(confidence, 3),
             scores={
-                "Front-Right (+35°)": 0.84,
-                "Front-Center (0°)": 0.11,
-                "Front-Left (-35°)": 0.05,
+                "Azimuth estimate": round(confidence, 3),
             },
             details={
-                "azimuth_deg": 35.0,
-                "elevation_deg": 10.0,
+                "azimuth_deg": round(azimuth_deg, 1),
+                "elevation_deg": None,
                 "channels_detected": num_channels,
-                "note": "Dummy stub — replace with GCC-PHAT / spatial neural model.",
+                "owner": "Anthony-Charbel Rouhana Younes",
+                "method": "GCC-PHAT pairwise time-delay estimation",
+                "mic_spacing_m": 0.10,
+                "speed_of_sound_mps": 343.0,
+                "model_state": "Classical demo; elevation requires a microphone array",
             },
             warnings=warnings,
         )
