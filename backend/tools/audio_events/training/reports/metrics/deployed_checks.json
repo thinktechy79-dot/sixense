@@ -2,22 +2,22 @@
   "latency_ms": {
     "cpu": {
       "street_sounds": {
-        "10s_clip": 594,
-        "60s_clip": 3485
+        "10s_clip": 418,
+        "60s_clip": 2279
       },
       "baby_audio": {
-        "10s_clip": 788,
-        "60s_clip": 6556
+        "10s_clip": 562,
+        "60s_clip": 6287
       }
     },
     "cuda": {
       "street_sounds": {
         "10s_clip": 20,
-        "60s_clip": 250
+        "60s_clip": 173
       },
       "baby_audio": {
-        "10s_clip": 57,
-        "60s_clip": 324
+        "10s_clip": 40,
+        "60s_clip": 253
       }
     }
   },
@@ -74,13 +74,13 @@
     "flagged_crying": 1.0
   },
   "baby_decoys_false_alarm": {
-    "laughing": 0.1,
-    "coughing": 0.025,
-    "sneezing": 0.1,
-    "cat": 0.35,
-    "snoring": 0.05,
+    "laughing": 0.15,
+    "coughing": 0.0,
+    "sneezing": 0.025,
+    "cat": 0.275,
+    "snoring": 0.0,
     "breathing": 0.0,
-    "crow": 0.0,
+    "crow": 0.05,
     "rooster": 0.05,
     "hen": 0.05
   }

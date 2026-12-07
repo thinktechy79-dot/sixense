@@ -1,0 +1,118 @@
+{
+  "calibration": {
+    "clips": 226,
+    "cries": 106,
+    "by_network": {
+      "Cnn14_16k": {
+        "threshold": 0.0041,
+        "f1": 0.9811320754716981,
+        "precision": 0.9811320754716981,
+        "recall": 0.9811320754716981,
+        "accuracy": 0.9823008849557522,
+        "confusion": {
+          "tp": 104,
+          "fp": 2,
+          "fn": 2,
+          "tn": 118
+        },
+        "best_f1": 0.9859154929577464,
+        "best_f1_threshold": 0.0022,
+        "pr_auc": 0.9975386600417135,
+        "f1_at_0.5": 0.5675675675675675,
+        "within_0.01_of_best": [
+          0.0016,
+          0.0103
+        ],
+        "score_quantiles_5_50_95": {
+          "esc50 cries": [
+            0.1368,
+            0.6261,
+            0.7385
+          ],
+          "donateacry cries": [
+            0.0178,
+            0.3937,
+            0.7225
+          ],
+          "not-cry": [
+            0.0,
+            0.0002,
+            0.0008
+          ]
+        }
+      },
+      "Cnn14_8k": {
+        "threshold": 0.0072,
+        "f1": 0.9811320754716981,
+        "precision": 0.9811320754716981,
+        "recall": 0.9811320754716981,
+        "accuracy": 0.9823008849557522,
+        "confusion": {
+          "tp": 104,
+          "fp": 2,
+          "fn": 2,
+          "tn": 118
+        },
+        "best_f1": 0.9811320754716981,
+        "best_f1_threshold": 0.0069,
+        "pr_auc": 0.9969048055256299,
+        "f1_at_0.5": 0.6749999999999999,
+        "within_0.01_of_best": [
+          0.0025,
+          0.0206
+        ],
+        "score_quantiles_5_50_95": {
+          "esc50 cries": [
+            0.2006,
+            0.5491,
+            0.7947
+          ],
+          "donateacry cries": [
+            0.0232,
+            0.5123,
+            0.8234
+          ],
+          "not-cry": [
+            0.0,
+            0.0002,
+            0.0016
+          ]
+        }
+      }
+    }
+  },
+  "spotcheck": {
+    "network": "Cnn14_16k",
+    "threshold": 0.0041,
+    "clips": 50,
+    "cries": 25,
+    "f1": 0.9795918367346939,
+    "precision": 1.0,
+    "recall": 0.96,
+    "accuracy": 0.98,
+    "confusion": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 1,
+      "tn": 25
+    },
+    "correct_by_source": {
+      "donateacry:cry": "11/12",
+      "esc50:not-cry": "20/20",
+      "esc50:cry": "13/13",
+      "librispeech:not-cry": "5/5"
+    },
+    "errors": [
+      {
+        "source": "donateacry",
+        "file": "40a4c760-facf-4911-b0a6-22eccc3ab18d-1430466176951-1.7-f-26-hu.wav",
+        "what": "cry",
+        "cry": 1,
+        "score": 0.00337,
+        "predicted": "No baby crying"
+      }
+    ],
+    "target_f1": 0.8,
+    "target_met": true
+  }
+}

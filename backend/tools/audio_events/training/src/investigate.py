@@ -381,7 +381,7 @@ def main() -> None:
 
     # ---------------- ESC-50
     esc = load_esc50(raw)
-    md += ["## ESC-50 (baby-tool negatives, crying_baby external test, optional street extras)", ""]
+    md += ["## ESC-50 (street extra check on its 5 folds, baby demo sample clips, crying_baby cross-source test)", ""]
     if esc is None:
         md += ["_Not downloaded yet._", ""]
     else:
@@ -407,10 +407,11 @@ def main() -> None:
         md += ["### Classes with the most digital silence (median share of 50 ms frames below −60 dBFS)", "",
                "ESC-50 clips are padded with silence to 5 s, so window crops must be energy-aware.", "",
                md_table(pd.DataFrame({"class": silent.index, "median silent %": 100 * silent.values})), ""]
+        feature_rows.append(("Street extra check (ESC-50)", f"{len(esc):,}", str(esc["label"].nunique()), "4 s @ 16 kHz"))
 
     # ---------------- Donate-a-Cry
     dac = load_donateacry(raw)
-    md += ["## Donate-a-Cry corpus, cleaned set (cry positives + cry reasons)", ""]
+    md += ["## Donate-a-Cry corpus, cleaned set (baby demo sample cries; reasons only in the supplementary experiment)", ""]
     if dac is None:
         md += ["_Not downloaded yet._", ""]
     else:
@@ -452,11 +453,13 @@ def main() -> None:
                   f"{full['app_id'].nunique()} IDs: {n_single} give a single clip, one gives {clips_per_id.max()}; "
                   "splits keep each ID on one side",
                   "clips from the same app ID", fig_dir / "donateacry_clips_per_id.png", ylabel="app IDs")
-        feature_rows.append(("Baby cry reason (Donate-a-Cry)", f"{len(full):,}", str(full['label'].nunique()), "4 s @ 8 kHz"))
+        feature_rows.append(("Baby cry demo, labelled sample (no training)", "50", "2 (cry / not cry)", "4 s @ 16 kHz, hop 1 s"))
+        feature_rows.append(("Baby cry reason, supplementary (Donate-a-Cry)", f"{len(full):,}", str(full['label'].nunique()),
+                             "4 s @ 8 kHz"))
 
     # ---------------- LibriSpeech
     ls = load_librispeech(raw)
-    md += ["## LibriSpeech dev-clean (adult-speech negatives for the cry detector)", ""]
+    md += ["## LibriSpeech dev-clean (adult-speech sample clips for the baby demo)", ""]
     if ls is None:
         md += ["_Not downloaded yet._", ""]
     else:
@@ -473,8 +476,7 @@ def main() -> None:
                ("1 · Classical", "40 MFCC + Δ + ΔΔ → mean & std", "240 numbers"),
                ("2 · Small CNN", "64-band log-Mel spectrogram, 10 ms hop", "64 × 401 per 4 s window"),
                ("3 · PANNs CNN14", "clip embedding (penultimate layer)", "2,048 numbers"),
-               ("3 · YAMNet (comparison)", "mean + max of 0.96 s frame embeddings", "2,048 numbers"),
-               ("0 · AudioSet zero-shot", "AudioSet class probabilities", "527 numbers"),
+               ("0 · AudioSet zero-shot (and the baby demo)", "AudioSet class probabilities", "527 numbers"),
            ], columns=["level", "feature", "size"])), ""]
     if feature_rows:
         md += ["### Model inputs", "", md_table(pd.DataFrame(feature_rows, columns=["task", "clips", "classes", "window"])), ""]

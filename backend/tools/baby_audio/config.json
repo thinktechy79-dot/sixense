@@ -1,22 +1,22 @@
 {
-  "backbone": "Cnn14_8k",
-  "detector_head": "weights/baby_detector_head.npz",
-  "reason_head": "weights/baby_reason3_head.npz",
+  "backbone": "Cnn14_16k",
+  "cry_audioset_index": 23,
+  "cry_threshold": 0.0041,
   "window_s": 4.0,
   "hop_s": 1.0,
   "max_duration_s": 60,
   "quiet_dbfs": -60.0,
   "smooth_windows": 3,
-  "reason_names": {
-    "hungry": "Hungry",
-    "belly_pain": "Belly pain",
-    "burping": "Needs to burp",
-    "discomfort": "Discomfort",
-    "tired": "Tired",
-    "pain_discomfort": "Pain / discomfort"
-  },
-  "reason_note": "Experimental hint, not a diagnosis. In cross-validation it was about as good as guessing (macro-F1 0.36; always answering 'Hungry' scores 0.30 and guessing in the label proportions 0.33), because 84% of the 457 parent-labelled training clips are 'hungry'.",
-  "reason_warning": "The possible reason ('{label}') is experimental and about as reliable as guessing. It is not a diagnosis.",
   "baby_audioset_tags": {"Babbling": 6, "Baby laughter": 17},
-  "baby_tag_threshold": 0.2
+  "baby_tag_threshold": 0.2,
+  "also_heard_threshold": 0.2,
+  "demo_warning": "Pretrained demo: it detects crying only and does not say why the baby is crying.",
+  "evaluation": {
+    "owner": "Anthony Tabet",
+    "mode": "pretrained demo: cry vs. not-cry only, no training",
+    "primary_metric": "cry vs. not-cry F1 on about 50 labelled sample clips",
+    "target": ">= 0.80",
+    "result": "F1 0.980 on 50 sample clips (precision 1.00, recall 0.96): target met",
+    "model_state": "PANNs CNN14 AudioSet tagger used as is (no training on Donate-a-Cry or any other data)"
+  }
 }

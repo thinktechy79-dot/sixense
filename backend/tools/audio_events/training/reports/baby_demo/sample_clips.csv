@@ -1,0 +1,51 @@
+source,file,what,cry,score,predicted
+esc50,2-50665-A-20.wav,crying_baby,1,0.34471,Baby crying
+esc50,4-185575-A-20.wav,crying_baby,1,0.19423,Baby crying
+esc50,1-22694-A-20.wav,crying_baby,1,0.24837,Baby crying
+esc50,4-167077-A-20.wav,crying_baby,1,0.26225,Baby crying
+esc50,3-152007-E-20.wav,crying_baby,1,0.74048,Baby crying
+esc50,1-211527-B-20.wav,crying_baby,1,0.10379,Baby crying
+esc50,5-198411-B-20.wav,crying_baby,1,0.02678,Baby crying
+esc50,3-151081-B-20.wav,crying_baby,1,0.60371,Baby crying
+esc50,2-151079-A-20.wav,crying_baby,1,0.46933,Baby crying
+esc50,4-59579-A-20.wav,crying_baby,1,0.42847,Baby crying
+esc50,1-187207-A-20.wav,crying_baby,1,0.0239,Baby crying
+esc50,2-107351-B-20.wav,crying_baby,1,0.28621,Baby crying
+esc50,1-60997-A-20.wav,crying_baby,1,0.53332,Baby crying
+donateacry,69374818-7b73-48ac-8200-e6a225e293fb-1430746091424-1.7-m-04-hu.wav,cry,1,0.42434,Baby crying
+donateacry,D54D9C2A-56ED-4338-9D1F-2ADB4E081DAD-1429807587-1.0-m-48-hu.wav,cry,1,0.50918,Baby crying
+donateacry,8f4dbf5a-b504-4452-b6ac-94e646a6a052-1430727792958-1.7-f-72-hu.wav,cry,1,0.03776,Baby crying
+donateacry,aaa57dbd-7b88-454a-963e-6faa2f4ed4e7-1436982098411-1.7-f-04-hu.wav,cry,1,0.09881,Baby crying
+donateacry,40a4c760-facf-4911-b0a6-22eccc3ab18d-1430466176951-1.7-f-26-hu.wav,cry,1,0.00337,No baby crying
+donateacry,10A40438-09AA-4A21-83B4-8119F03F7A11-1430925172-1.0-f-26-hu.wav,cry,1,0.31696,Baby crying
+donateacry,89964233-cbdb-4f34-a819-5f4b5ce3f5f5-1430049852345-1.7-f-04-hu.wav,cry,1,0.4858,Baby crying
+donateacry,7A864194-4B6B-4850-ABBF-0C2A8170107B-1436846797-1.1-f-26-hu.wav,cry,1,0.64989,Baby crying
+donateacry,4CD5903D-E2CE-401E-B898-D873C763F44B-1430727644-1.0-m-26-hu.wav,cry,1,0.3039,Baby crying
+donateacry,7b0e160e-0505-459e-8ecb-304d7afae9d2-1437486941311-1.7-m-04-hu.wav,cry,1,0.33715,Baby crying
+donateacry,4D43D6CD-C084-4081-ABF3-8B25951B2D75-1430146631-1.0-m-04-hu.wav,cry,1,0.59034,Baby crying
+donateacry,602b06a7-31f0-4370-b35a-9cc81d205958-1430739609286-1.7-f-72-hu.wav,cry,1,0.11341,Baby crying
+librispeech,5895-34615-0004.flac,speech,0,0.00036,No baby crying
+librispeech,7976-105575-0015.flac,speech,0,0.00042,No baby crying
+librispeech,2086-149220-0011.flac,speech,0,0.00016,No baby crying
+librispeech,3576-138058-0007.flac,speech,0,0.00028,No baby crying
+librispeech,8297-275155-0021.flac,speech,0,0.00012,No baby crying
+esc50,5-259514-A-26.wav,laughing,0,0.00039,No baby crying
+esc50,3-132601-A-24.wav,coughing,0,0.00012,No baby crying
+esc50,1-29680-A-21.wav,sneezing,0,0.00016,No baby crying
+esc50,5-234145-A-28.wav,snoring,0,5e-05,No baby crying
+esc50,5-260164-A-23.wav,breathing,0,0.0001,No baby crying
+esc50,5-243025-A-25.wav,footsteps,0,0.0005,No baby crying
+esc50,1-104089-B-22.wav,clapping,0,0.00041,No baby crying
+esc50,4-172500-C-27.wav,brushing_teeth,0,0.0005,No baby crying
+esc50,4-188191-A-29.wav,drinking_sipping,0,0.00031,No baby crying
+esc50,4-182039-A-30.wav,door_wood_knock,0,6e-05,No baby crying
+esc50,1-97793-A-31.wav,mouse_click,0,6e-05,No baby crying
+esc50,2-104168-A-32.wav,keyboard_typing,0,0.00013,No baby crying
+esc50,4-128659-A-33.wav,door_wood_creaks,0,0.00045,No baby crying
+esc50,5-237795-A-34.wav,can_opening,0,0.00015,No baby crying
+esc50,1-27165-A-35.wav,washing_machine,0,5e-05,No baby crying
+esc50,3-159348-A-36.wav,vacuum_cleaner,0,0.0001,No baby crying
+esc50,5-233645-A-37.wav,clock_alarm,0,0.00022,No baby crying
+esc50,4-191327-A-38.wav,clock_tick,0,0.00053,No baby crying
+esc50,4-204121-A-39.wav,glass_breaking,0,3e-05,No baby crying
+esc50,5-169983-A-5.wav,cat,0,1e-05,No baby crying

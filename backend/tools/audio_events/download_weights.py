@@ -1,11 +1,12 @@
-"""Fetch the pretrained PANNs checkpoints used by street_sounds and baby_audio, and verify their MD5.
+"""Fetch the pretrained PANNs checkpoint used by street_sounds and baby_audio, and verify its MD5.
 
     cd backend
-    python -m tools.audio_events.download_weights                    # download from Zenodo (~720 MB)
+    python -m tools.audio_events.download_weights                    # Cnn14_16k from Zenodo (~340 MB)
     python -m tools.audio_events.download_weights --from-dir <folder>  # copy files you already have
+    python -m tools.audio_events.download_weights --only Cnn14_8k    # also needed to re-run the baby training experiment
 
-Files land in tools/audio_events/weights/ (git-ignored). The trained heads are small .npz files
-that live next to each tool (tools/<tool>/weights/) and are committed with the code.
+Files land in tools/audio_events/weights/ (git-ignored). Both tools serve Cnn14_16k. The street tool's trained
+heads are small .npz files in tools/street_sounds/weights/ and are committed with the code.
 Weights: Kong et al., PANNs (Zenodo 3987831), CC BY 4.0.
 """
 from __future__ import annotations
@@ -55,7 +56,7 @@ def fetch(name: str, from_dir: Path | None) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--from-dir", type=Path, help="copy the .pth files from this folder instead of downloading")
-    ap.add_argument("--only", nargs="*", choices=list(CHECKPOINT_FILES), default=list(CHECKPOINT_FILES))
+    ap.add_argument("--only", nargs="*", choices=list(CHECKPOINT_FILES), default=["Cnn14_16k"])  # the served network
     args = ap.parse_args()
     for name in args.only:
         fetch(name, args.from_dir)

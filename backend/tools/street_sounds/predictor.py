@@ -33,11 +33,11 @@ class StreetSoundsTool(BaseAudioTool):
     def load_model(self) -> None:
         try:
             from tools.audio_events.heads import EmbeddingHead
-            from tools.audio_events.pipeline import Backbone
+            from tools.audio_events.pipeline import shared_backbone
 
             self.head = EmbeddingHead(TOOL_DIR / self.cfg["head"])
             self.gate = EmbeddingHead(TOOL_DIR / self.cfg["gate"])
-            self.backbone = Backbone(self.cfg["backbone"])
+            self.backbone = shared_backbone(self.cfg["backbone"])  # the same network as baby_audio, loaded once
             self.load_error = None
             # One full run at startup, so the first real request does not pay one-off costs
             # (lazy imports, resampler and GPU kernel set-up: about 0.9 s otherwise).
@@ -67,7 +67,8 @@ class StreetSoundsTool(BaseAudioTool):
         if len(x) == 0:
             return self._result("No audio", 0.0, status="error", warnings=["The recording is empty."])
         duration = len(x) / sr
-        base = {"duration_sec": info["duration_sec"], "sample_rate": sr, "level_dbfs": info["level_dbfs"]}
+        base = {"duration_sec": info["duration_sec"], "sample_rate": sr, "level_dbfs": info["level_dbfs"],
+                **cfg["evaluation"]}
         if info["level_dbfs"] < cfg["silence_dbfs"]:
             return self._result("Silence (no sound detected)", 1.0, details={
                 **base, "safety_level": "info", "safety_alert": False, "events": [],

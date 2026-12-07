@@ -78,6 +78,8 @@ def test_baby_edge_cases(baby, case):
     audio, sr = CASES[case]
     r = check(baby.predict(audio, sr), "baby_audio")
     assert "parent_alert" in r.details or r.status == "error"
+    assert r.status == "demo" and any("Pretrained demo" in w for w in r.warnings)
+    assert set(r.scores) == {"Baby crying", "No baby crying"}
     if case == "silence":
         assert r.primary_label == "Quiet room" and r.details["parent_alert"] is False
     if case == "long_90s":
@@ -163,11 +165,23 @@ def test_baby_real_clips(baby):
     clips = [sf.read(h, dtype="float32") for h in hits]
     x, sr = max(clips, key=lambda c: float(np.mean(c[0] ** 2)))  # a typical-loudness cry
     r = check(baby.predict(x, sr), "baby_audio")
-    assert r.primary_label == "Baby crying" and r.details["parent_alert"] and r.details["cry_reason"]["label"]
-    assert any("experimental" in w for w in r.warnings)  # the reason hint always carries its caveat
+    assert r.primary_label == "Baby crying" and r.details["parent_alert"] and r.details["cry_segments"]
+    assert r.scores["Baby crying"] > 0.5 and "cry_reason" not in r.details  # cry vs. not-cry only (team plan)
+    x, sr = clip("raw/esc50/**/1-187207-A-20.wav")  # ESC-50 crying_baby: full-band, a different source
+    assert check(baby.predict(x, sr), "baby_audio").primary_label == "Baby crying"
     x, sr = clip("raw/librispeech/**/dev-clean/*/*/*.flac")
     r = check(baby.predict(x, sr), "baby_audio")
-    assert r.primary_label == "No crying - adult speech"
+    assert r.primary_label == "No baby crying" and r.details["parent_alert"] is False
+
+
+def test_evaluation_fields_and_shared_backbone(street, baby):
+    """Team convention: every tool reports its owner, primary metric, target and model state in details."""
+    keys = {"owner", "primary_metric", "target", "result", "model_state"}
+    r = street.predict(noise_burst(5.0), SR)
+    assert keys <= set(r.details) and r.status == "success" and r.details["target"] == ">= 0.80"
+    r = baby.predict(noise_burst(5.0), SR)
+    assert keys <= set(r.details) and r.status == "demo" and "no training" in r.details["model_state"]
+    assert street.backbone is baby.backbone  # one Cnn14_16k in memory for both tools
 
 
 # --------------------------------------------------------------------------- through the real API
