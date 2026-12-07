@@ -72,7 +72,7 @@ def probe(path_str: str, signal_stats: bool = True) -> dict:
                 rec["silent_frac"] = 1.0
             rec["all_zero"] = peak == 0.0
         rec["readable"] = True
-    except Exception as exc:  # unreadable by libsndfile -> backend would try pydub/ffmpeg
+    except Exception as exc:  # unreadable by libsndfile -> backend would fall back to ffmpeg
         rec["error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
     return rec
 

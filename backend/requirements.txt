@@ -6,7 +6,6 @@ numpy
 scipy
 soundfile
 librosa==0.11.0
-pydub
 imageio-ffmpeg
 # street_sounds / baby_audio (PANNs CNN14) run on the GPU when torch sees one, else on the CPU.
 # For the GPU build install torch first from the pytorch.org selector, e.g.
