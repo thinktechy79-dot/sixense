@@ -1,0 +1,24 @@
+# Training / evaluation dependencies for the audio-event tools (street_sounds, baby_audio).
+# Python 3.12. Install PyTorch FIRST with the CUDA build from https://pytorch.org, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# then:
+#   pip install -r backend/requirements.txt -r backend/tools/audio_events/training/requirements-train.txt
+# Tested with torch 2.11.0+cu128 on Python 3.12 (Windows 11, RTX 3500 Ada).
+# librosa is pinned: its resampler must match the backend's (train/serve parity), and
+# audiomentations 0.43.1 is the newest release compatible with librosa 0.11.
+torchlibrosa==0.1.0
+librosa==0.11.0
+audiomentations==0.43.1
+soundfile
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+tqdm
+joblib
+pyyaml
+jupyterlab
+ipykernel
+pytest
+httpx

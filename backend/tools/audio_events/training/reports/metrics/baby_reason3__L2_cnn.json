@@ -1,0 +1,89 @@
+{
+  "task": "baby_reason3",
+  "model": "L2_cnn",
+  "meta": {
+    "task": "baby_reason3",
+    "model": "L2_cnn",
+    "level": "2",
+    "family": "small CNN on log-mel (from scratch)",
+    "recipe": {
+      "lr": 0.003,
+      "batch": 64,
+      "wd": 0.01,
+      "mixup": 0.2,
+      "epochs": 40
+    },
+    "train_seconds": 1441.0587142000004,
+    "thresholds": {},
+    "final_threshold": null,
+    "params": 1247843
+  },
+  "summary": {
+    "accuracy": {
+      "mean": 0.41331966625213623,
+      "std": 0.04745865972756898
+    },
+    "macro_f1": {
+      "mean": 0.2719747626714798,
+      "std": 0.013163594695267539
+    },
+    "balanced_accuracy": {
+      "mean": 0.33122705754284704,
+      "std": 0.043396958350334636
+    }
+  },
+  "pooled": {
+    "n": 457,
+    "accuracy": 0.4135667396061269,
+    "macro_f1": 0.2776680564698998,
+    "balanced_accuracy": 0.33194316120863704,
+    "per_class": {
+      "hungry": {
+        "precision": 0.8341708542713567,
+        "recall": 0.43455497382198954,
+        "f1": 0.5714285714285714,
+        "support": 382
+      },
+      "pain_discomfort": {
+        "precision": 0.13333333333333333,
+        "recall": 0.35294117647058826,
+        "f1": 0.1935483870967742,
+        "support": 51
+      },
+      "tired": {
+        "precision": 0.04065040650406504,
+        "recall": 0.20833333333333334,
+        "f1": 0.06802721088435375,
+        "support": 24
+      }
+    },
+    "confusion": [
+      [
+        166,
+        110,
+        106
+      ],
+      [
+        21,
+        18,
+        12
+      ],
+      [
+        12,
+        7,
+        5
+      ]
+    ]
+  },
+  "clips": 457,
+  "baselines": {
+    "majority_macro_f1": {
+      "mean": 0.3035576371808373,
+      "std": 0.0033389737250106005
+    },
+    "stratified_random_macro_f1": {
+      "mean": 0.3301309377415148,
+      "std": 0.0037729002667137804
+    }
+  }
+}
