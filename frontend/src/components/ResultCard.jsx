@@ -1,5 +1,6 @@
 import React from 'react';
-import { CheckCircle2, AlertTriangle, FlaskConical } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, Download, FlaskConical } from 'lucide-react';
+import { downloadMidi } from '../utils/midiExport';
 
 export default function ResultCard({ result }) {
   if (!result) return null;
@@ -26,6 +27,12 @@ export default function ResultCard({ result }) {
           </strong>
         </div>
       </div>
+
+      {result.tool === 'music_transcription' && result.details?.notes?.length > 0 && (
+        <button className="midi-download" onClick={() => downloadMidi(result.details.notes)}>
+          <Download className="w-4 h-4" /> Download MIDI
+        </button>
+      )}
 
       {result.warnings?.length > 0 && (
         <div className="warning-card">

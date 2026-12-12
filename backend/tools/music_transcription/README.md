@@ -12,6 +12,8 @@ From the repository's `backend` directory, install the tool dependencies into th
 
 The standard mode transcribes the uploaded mix into MIDI note events. Its `details.notes` entries include pitch, MIDI number, start/end seconds, and velocity. `Mean note strength` is the mean predicted velocity normalized to 0–1; it is not an accuracy score.
 
+The result card can export these events as a Standard MIDI File (`.mid`). In separated modes, each detected instrument is written to its own MIDI track.
+
 ## Optional instrument separation
 
 To enable the piano, guitar, bass, vocal, and all-parts modes, install the optional Demucs dependencies:

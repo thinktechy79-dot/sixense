@@ -149,7 +149,6 @@ class MusicTranscriptionTool(BaseAudioTool):
             scores={"Mean note strength": round(mean_amp, 3)},
             details={
                 "duration_sec": duration_sec,
-                "owner": "Michael Osta",
                 "method": method,
                 "instrument_mode": instrument_mode,
                 "parts": part_counts,

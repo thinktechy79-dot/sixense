@@ -342,6 +342,8 @@ button:focus-visible, input:focus-visible, .upload-zone:focus-within {
 .confidence { text-align: right; display: flex; flex-direction: column; }
 .confidence span { color: #68797d; font-size: 8px; text-transform: uppercase; letter-spacing: .12em; }
 .confidence strong { margin-top: 5px; color: #9ebbad; font-family: 'DM Mono', monospace; font-size: 16px; }
+.midi-download { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 9px 12px; border: 1px solid rgba(183,202,197,.18); border-radius: 8px; color: #c3d4ca; background: rgba(177,204,192,.06); font: inherit; font-size: 11px; cursor: pointer; }
+.midi-download:hover { background: rgba(177,204,192,.12); }
 .warning-card { margin-top: 12px; border: 1px solid rgba(187,157,105,.14); background: rgba(187,157,105,.05); border-radius: 10px; padding: 10px; color: #bda987; }
 .warning-card div { display: flex; align-items: center; gap: 8px; font-size: 9px; }
 .score-list { margin-top: 16px; }

@@ -42,6 +42,7 @@ class MusicTranscriptionPredictorTests(unittest.TestCase):
         self.assertEqual(result.tool, "music_transcription")
         self.assertEqual(result.primary_label, "2 Notes Detected")
         self.assertEqual(result.details["notes"][0]["midi"], 60)
+        self.assertNotIn("owner", result.details)
         self.assertEqual(result.scores["Mean note strength"], round(((96 + 64) / 2 / 127), 3))
         self.assertNotIn("sheet_music_xml", result.model_dump())
 
