@@ -5,6 +5,7 @@ export default function ResultCard({ result }) {
   if (!result) return null;
 
   const scoreEntries = Object.entries(result.scores || {});
+  const noteMetric = result.tool === 'music_transcription' ? scoreEntries[0] : null;
 
   return (
     <div className="result-card">
@@ -19,9 +20,9 @@ export default function ResultCard({ result }) {
           </h3>
         </div>
         <div className="confidence">
-          <span>Confidence</span>
+          <span>{noteMetric?.[0] || 'Confidence'}</span>
           <strong>
-            {(result.confidence * 100).toFixed(1)}%
+            {((noteMetric?.[1] ?? result.confidence) * 100).toFixed(1)}%
           </strong>
         </div>
       </div>
