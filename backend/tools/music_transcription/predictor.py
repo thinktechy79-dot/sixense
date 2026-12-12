@@ -23,6 +23,7 @@ ONSET_THRESHOLD = 0.6        # tuned on the MAESTRO validation split
 FRAME_THRESHOLD = 0.2
 MIN_NOTE_LENGTH_MS = 58.0
 MIN_VELOCITY = 40
+MIN_STEM_RMS_RATIO = 0.01
 # -----------------------------------------------------------------------------
 
 
@@ -93,16 +94,25 @@ class MusicTranscriptionTool(BaseAudioTool):
         }
         if instrument_mode == "mix":
             part_notes = {"Piano": self._transcribe_notes(waveform, sample_rate)}
+            stem_rms_ratios = {}
         elif instrument_mode == "all":
             from tools.music_transcription.separator import separate_stems
 
             stems = separate_stems(waveform, sample_rate)
-            part_notes = {
-                name: self._transcribe_notes(stems[name], 44100)
-                for name in ("piano", "guitar", "bass", "vocals", "other")
-                if name in stems
-            }
-            part_notes = {staff_modes[name][0]: notes for name, notes in part_notes.items()}
+            mix_rms = float(np.sqrt(np.mean(np.square(waveform))))
+            mix_rms = max(mix_rms, 1e-8)
+            part_notes = {}
+            stem_rms_ratios = {}
+            for name in ("piano", "guitar", "bass", "vocals", "other"):
+                if name not in stems:
+                    continue
+                stem_rms = float(np.sqrt(np.mean(np.square(stems[name]))))
+                rms_ratio = stem_rms / mix_rms
+                label = staff_modes[name][0]
+                stem_rms_ratios[label] = round(rms_ratio, 4)
+                if rms_ratio < MIN_STEM_RMS_RATIO:
+                    continue
+                part_notes[label] = self._transcribe_notes(stems[name], 44100)
         elif instrument_mode in staff_modes:
             from tools.music_transcription.separator import separate_stems
 
@@ -111,6 +121,7 @@ class MusicTranscriptionTool(BaseAudioTool):
             part_notes = {
                 staff_modes[stem_name][0]: self._transcribe_notes(stems[stem_name], 44100)
             }
+            stem_rms_ratios = {}
         else:
             raise ValueError(
                 "instrument_mode must be mix, all, piano, guitar, bass, vocals, or other."
@@ -122,7 +133,7 @@ class MusicTranscriptionTool(BaseAudioTool):
         notes = [note_event for part in part_notes.values() for note_event in part]
 
         mean_amp = float(np.mean([n["velocity"] for n in notes]) / 127) if notes else 0.0
-        warnings = [] if notes else ["No notes were detected."]
+        warnings = [] if notes else ["No notes were detected in the selected instrument stem(s)."]
 
         note_count = len(notes)
         part_counts = {name: len(part) for name, part in part_notes.items()}
@@ -142,11 +153,13 @@ class MusicTranscriptionTool(BaseAudioTool):
                 "method": method,
                 "instrument_mode": instrument_mode,
                 "parts": part_counts,
+                "stem_rms_ratio": stem_rms_ratios,
                 "settings": {
                     "onset_threshold": self.onset_threshold,
                     "frame_threshold": self.frame_threshold,
                     "minimum_note_length_ms": self.minimum_note_length,
                     "min_velocity": self.min_velocity,
+                    "minimum_stem_rms_ratio": MIN_STEM_RMS_RATIO,
                 },
                 "notes": notes,
                 "model_state": "Pretrained demo (no training)",

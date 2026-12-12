@@ -52,6 +52,8 @@ class MusicTranscriptionPredictorTests(unittest.TestCase):
         stems = {
             name: np.zeros((2, 44100), dtype=np.float32) for name in stem_names
         }
+        stems["piano"][:] = 1.0
+        stems["drums"][:] = 1.0
         transcribed = []
         tool = MusicTranscriptionTool()
 
@@ -63,13 +65,15 @@ class MusicTranscriptionPredictorTests(unittest.TestCase):
             tool, "_transcribe_notes", side_effect=fake_transcribe
         ):
             result = tool.predict(
-                np.zeros((2, 44100), dtype=np.float32),
+                np.ones((2, 44100), dtype=np.float32),
                 44100,
                 instrument_mode="all",
             )
 
-        self.assertEqual(len(transcribed), 5)
-        self.assertEqual(set(result.details["parts"]), {"Piano", "Guitar", "Bass", "Vocals", "Other"})
+        self.assertEqual(len(transcribed), 1)
+        self.assertEqual(set(result.details["parts"]), {"Piano"})
+        self.assertEqual(result.details["stem_rms_ratio"]["Piano"], 1.0)
+        self.assertEqual(result.details["stem_rms_ratio"]["Guitar"], 0.0)
         self.assertTrue(all(note["instrument"] != "Drums" for note in result.details["notes"]))
         self.assertTrue(result.details["method"].startswith("HTDemucs 6-stem separation"))
 
