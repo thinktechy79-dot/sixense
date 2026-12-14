@@ -1,0 +1,6 @@
+{
+  "mic_spacing_m": 0.1,
+  "speed_of_sound_mps": 343.0,
+  "silence_rms": 1e-6,
+  "max_duration_s": 30
+}
