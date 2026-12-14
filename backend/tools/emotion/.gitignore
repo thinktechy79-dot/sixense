@@ -1,0 +1,7 @@
+artifacts/wav2vec2/base/
+artifacts/cache/
+artifacts/checkpoints/
+repr/
+pretrained/
+.ipynb_checkpoints/
+artifacts/wav2vec2/tail.safetensors
