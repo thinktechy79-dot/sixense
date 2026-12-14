@@ -1,0 +1,65 @@
+{
+  "selected_model": "wav2vec2",
+  "labels": [
+    "angry",
+    "disgust",
+    "fearful",
+    "happy",
+    "neutral",
+    "sad"
+  ],
+  "validation": {
+    "svm": {
+      "accuracy": 0.5151745068285281,
+      "macro_f1": 0.5063035130648479,
+      "uar": 0.5151256188665014
+    },
+    "cnn": {
+      "accuracy": 0.48482549317147194,
+      "macro_f1": 0.481208602801716,
+      "uar": 0.49140608073951025
+    },
+    "wav2vec2": {
+      "accuracy": 0.7291350531107739,
+      "macro_f1": 0.7297041548879953,
+      "uar": 0.7304711008401338
+    }
+  },
+  "seed": 42,
+  "selection_split": "val",
+  "primary_metric": "uar",
+  "base_sha256": "3249fe98bfc62fcbc26067f724716a6ec49d12c4728a2af1df659013905dff21",
+  "settings": {
+    "cnn_epochs_max": 20,
+    "patience": 4,
+    "cnn_batch": 32,
+    "wav_epochs": 5,
+    "wav_batch": 64,
+    "wav_layers": [
+      11,
+      12
+    ],
+    "svm_C": [
+      1,
+      10,
+      30
+    ]
+  },
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "librosa": "0.11.0",
+    "scipy": "1.17.0",
+    "soundfile": "0.14.0",
+    "scikit-learn": "1.8.0",
+    "transformers": "4.57.6",
+    "safetensors": "0.8.0"
+  },
+  "sha256": {
+    "svm/model.joblib": "9b52d3b03825c55982fc7813ac9415948a9e8854e4693267819a15d8332e59da",
+    "cnn/weights.pt": "13157f0d8b4a959a7c35ca6704822469363df7c8d22912dbac7c458cb18a11c8",
+    "wav2vec2/tail.safetensors": "3cf528510f83a5f033bf3bb750022d73cc8307b42a57596f64b83c4918910d6e",
+    "manifest.csv": "64f4467cf9dd6253f88e74dead3360cbc142d94e81bc7aea26835e670ee48a2e"
+  }
+}

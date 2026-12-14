@@ -1,0 +1,5 @@
+{
+  "complete": true,
+  "selected_model": "wav2vec2",
+  "test_target_met": true
+}

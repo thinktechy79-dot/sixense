@@ -1,0 +1,6 @@
+{
+  "unique_waveforms": 10889,
+  "speaker_overlap": false,
+  "operation": "SHA-256 of mono float32 at 16 kHz after crop/pad",
+  "seed": 42
+}

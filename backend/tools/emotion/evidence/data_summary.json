@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "raw_wavs": {
+    "ravdess": 1440,
+    "cremad": 7442,
+    "tess": 5600
+  },
+  "unique_wav_names": {
+    "ravdess": 1440,
+    "cremad": 7442,
+    "tess": 2800
+  },
+  "kept": 10889,
+  "excluded": 3593,
+  "labels": [
+    "angry",
+    "disgust",
+    "fearful",
+    "happy",
+    "neutral",
+    "sad"
+  ],
+  "speaker_overlap": false,
+  "retained_by_corpus": {
+    "cremad": 7435,
+    "ravdess": 1055,
+    "tess": 2399
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "passed": true,
+  "scope": "Actual FastAPI emotion endpoint with other tool startup isolated; not whole-app/browser testing. Twelve clips are functional checks, not an accuracy estimate.",
+  "checkout_head_at_test": "9147525a74e41bdc5e9a96ddcb07aca4c02990f2",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "real_clips": [
+    {
+      "max_score_delta": 9.78346564872723e-08,
+      "corpus": "cremad",
+      "path": "cremad/AudioWAV/1003_DFA_ANG_XX.wav",
+      "ground_truth": "angry",
+      "prediction": "Angry",
+      "confidence": 0.9516208978346565,
+      "latency_ms": 402.89,
+      "response": {
+        "tool": "emotion",
+        "status": "success",
+        "primary_label": "Angry",
+        "confidence": 0.9516208978346565,
+        "scores": {
+          "Angry": 0.9516208978346565,
+          "Disgust": 0.03196658837512093,
+          "Fearful": 0.008266232677015638,
+          "Happy": 0.004018413709174514,
+          "Neutral": 0.001499339366741369,
+          "Sad": 0.002628528037291068
+        },
+        "details": {
+          "model": "wav2vec2",
+          "model_version": "ser-v1",
+          "sample_rate": 16000,
+          "analyzed_seconds": 3.1364375,
+          "latency_ms": 402.89,
+          "duration_sec": 3.136,
+          "owner": "Christy Khalif\u00e9",
+          "primary_metric": "UAR",
+          "target": ">= 60% on held-out speakers",
+          "datasets": [
+            "RAVDESS",
+            "CREMA-D",
+            "TESS (training only)"
+          ]
+        },
+        "warnings": [
+          "Estimate of vocal emotional expression, not a psychological assessment. Scores are not externally calibrated."
+        ]
+      }
+    },
+    {
+      "max_score_delta": 1.58349506285127e-07,
+      "corpus": "cremad",
+      "path": "cremad/AudioWAV/1003_DFA_DIS_XX.wav",
+      "ground_truth": "disgust",
+      "prediction": "Disgust",
+      "confidence": 0.8658954883495062,
+      "latency_ms": 196.82,
+      "response": {
+        "tool": "emotion",
+        "status": "success",
+        "primary_label": "Disgust",
+        "confidence": 0.8658954883495062,
+        "scores": {
+          "Angry": 0.005149384833445123,
+          "Disgust": 0.8658954883495062,
+          "Fearful": 0.027681303458703177,
+          "Happy": 0.0058538646855136245,
+          "Neutral": 0.007270562283070851,
+          "Sad": 0.088149396389761
+        },
+        "details": {
+          "model": "wav2vec2",
+          "model_version": "ser-v1",
+          "sample_rate": 16000,
+          "analyzed_seconds": 3.2365625,
+          "latency_ms": 196.82,
+          "duration_sec": 3.237,
+          "owner": "Christy Khalif\u00e9",
+          "primary_metric": "UAR",
+          "target": ">= 60% on held-out speakers",
+          "datasets": [
+            "RAVDESS",
+            "CREMA-D",
+            "TESS (training only)"
+          ]
+        },
+        "warnings": [
+          "Estimate of vocal emotional expression, not a psychological assessment. Scores are not externally calibrated."
+        ]
+      }
+    },
+    {
+      "max_score_delta": 3.6410191736613307e-07,
+      "corpus": "cremad",
+      "path": "cremad/AudioWAV/1003_DFA_FEA_XX.wav",
+      "ground_truth": "fearful",
+      "prediction": "Fearful",
+      "confidence": 0.7923654928507698,
+      "latency_ms": 180.05,
+      "response": {
+        "tool": "emotion",
+        "status": "success",
+        "primary_label": "Fearful",
+        "confidence": 0.7923654928507698,
+        "scores": {
+          "Angry": 0.003741306308277973,
+          "Disgust": 0.005487756760895133,
+          "Fearful": 0.7923654928507698,
+          "Happy": 0.011163316596080036,
+          "Neutral": 0.12760200589808263,
+          "Sad": 0.059640121585894434
+        },
+        "details": {
+          "model": "wav2vec2",
+          "model_version": "ser-v1",
+          "sample_rate": 16000,
+          "analyzed_seconds": 3.06975,
+          "latency_ms": 180.05,
+          "duration_sec": 3.07,
+          "owner": "Christy Khalif\u00e9",
+          "primary_metric": "UAR",
+          "target": ">= 60% on held-out speakers",
+          "datasets": [
+            "RAVDESS",
+            "CREMA-D",
+            "TESS (training only)"
+          ]
+        },
+        "warnings": [
+          "Estimate of vocal emotional expression, not a psychological assessment. Scores are not externally calibrated."
+        ]
+      }
+    },
+    {
+      "max_score_delta": 8.575843016278561e-08,
+      "corpus": "cremad",
+      "path": "cremad/AudioWAV/1003_DFA_HAP_XX.wav",
+      "ground_truth": "happy",
+      "prediction": "Happy",
+      "confidence": 0.7421845921598514,
+      "latency_ms": 305.08,
+      "response": {
+        "tool": "emotion",
+        "status": "success",
+        "primary_label": "Happy",
+        "confidence": 0.7421845921598514,
+        "scores": {
+          "Angry": 0.060914174771785956,
+          "Disgust": 0.06037198856182563,
+          "Fearful": 0.12079039424156984,
+          "Happy": 0.7421845921598514,
+          "Neutral": 0.008729560451113496,
+          "Sad": 0.007009289813853671
+        },
+        "details": {
+          "model": "wav2vec2",
+          "model_version": "ser-v1",
+          "sample_rate": 16000,
+          "analyzed_seconds": 3.2699375,
+          "latency_ms": 305.08,
+          "duration_sec": 3.27,
+          "owner": "Christy Khalif\u00e9",
+          "primary_metric": "UAR",
+          "target": ">= 60% on held-out speakers",
+          "datasets": [
+            "RAVDESS",
+            "CREMA-D",
+            "TESS (training only)"
+          ]
+        },
+        "warnings": [
+          "Estimate of vocal emotional expression, not a psychological assessment. Scores are not externally calibrated."
+        ]
+      }
+    },
+    {
+      "max_score_delta": 7.197474571896123e-07,
+      "corpus": "cremad",
+      "path": "cremad/AudioWAV/1003_DFA_NEU_XX.wav",
+      "ground_truth": "neutral",
+      "prediction": "Neutral",
+      "confidence": 0.6771904202525428,
+      "latency_ms": 362.14,
+      "response": {
+        "tool": "emotion",
+        "status": "success",
+        "primary_label": "Neutral",
+        "confidence": 0.6771904202525428,
+        "scores": {
+          "Angry": 0.05117885375031504,
+          "Disgust": 0.23408746623980564,
+          "Fearful": 0.007643648857771453,
+          "Happy": 0.0018601649132201248,
+          "Neutral": 0.6771904202525428,
+          "Sad": 0.028039445986344873
+        },
+        "details": {
+          "model": "wav2vec2",
+          "model_version": "ser-v1",
+          "sample_rate": 16000,
+          "analyzed_seconds": 3.2365625,
+          "latency_ms": 362.14,
+          "duration_sec": 3.237,
+          "owner": "Christy Khalif\u00e9",
+          "primary_metric": "UAR",
+          "target": ">= 60% on held-out speakers",
+          "datasets": [
+            "RAVDESS",
+            "CREMA-D",
+            "TESS (training only)"
+          ]
+        },
+        "warnings": [
+          "Estimate of vocal emotional expression, not a psychological assessment. Scores are not externally calibrated."
+        ]
+      }
+    },
+    {
+      "max_score_delta": 2.089452514342227e-07,
+      "corpus": "cremad",
+      "path": "cremad/AudioWAV/1003_DFA_SAD_XX.wav",
+      "ground_truth": "sad",
+      "prediction": "Sad",
+      "confidence": 0.7706684089452515,
+      "latency_ms": 233.69,
+      "response": {
+        "tool": "emotion",
+        "status": "success",
+        "primary_label": "Sad",
+        "confidence": 0.7706684089452515,
+        "scores": {
+          "Angry": 0.0015348326843650831,
+          "Disgust": 0.036008437238869366,
+          "Fearful": 0.16471568210187412,
+          "Happy": 0.0017507356149349998,
+          "Neutral": 0.025321903414704933,
+          "Sad": 0.7706684089452515
+        },
+        "details": {
+          "model": "wav2vec2",
+          "model_version": "ser-v1",
+          "sample_rate": 16000,
+          "analyzed_seconds": 3.2031875,
+          "latency_ms": 233.69,
+          "duration_sec": 3.203,
+          "owner": "Christy Khalif\u00e9",
+          "primary_metric": "UAR",
+          "target": ">= 60% on held-out speakers",
+          "datasets": [
+            "RAVDESS",
+            "CREMA-D",
+            "TESS (training only)"
+          ]
+        },
+        "warnings": [
+          "Estimate of vocal emotional expression, not a psychological assessment. Scores are not externally calibrated."
+        ]
+      }
+    },
+    {
+      "max_score_delta": 4.822089749723091e-08,
+      "corpus": "ravdess",
+      "path": "ravdess/Actor_16/03-01-05-01-01-01-16.wav",
+      "ground_truth": "angry",
+      "prediction": "Angry",
+      "confidence": 0.9871881482208975,
+      "latency_ms": 251.57,
+      "response": {
+        "tool": "emotion",
+        "status": "success",
+        "primary_label": "Angry",
+        "confidence": 0.9871881482208975,
+        "scores": {
+          "Angry": 0.9871881482208975,
+          "Disgust": 0.008525096289417965,
+          "Fearful": 0.0002903663401696965,
+          "Happy": 0.0023004143672204725,
+          "Neutral": 0.0013434524361712545,
+          "Sad": 0.0003525223461230597
+        },
+        "details": {
+          "model": "wav2vec2",
+          "model_version": "ser-v1",
+          "sample_rate": 16000,
+          "analyzed_seconds": 3.9706875,
+          "latency_ms": 251.57,
+          "duration_sec": 3.971,
+          "owner": "Christy Khalif\u00e9",
+          "primary_metric": "UAR",
+          "target": ">= 60% on held-out speakers",
+          "datasets": [
+            "RAVDESS",
+            "CREMA-D",
+            "TESS (training only)"
+          ]
+        },
+        "warnings": [
+          "Estimate of vocal emotional expression, not a psychological assessment. Scores are not externally calibrated."
+        ]
+      }
+    },
+    {
+      "max_score_delta": 1.0463159560991642e-07,
+      "corpus": "ravdess",
+      "path": "ravdess/Actor_16/03-01-07-01-01-01-16.wav",
+      "ground_truth": "disgust",
+      "prediction": "Disgust",
+      "confidence": 0.9916254953684044,
+      "latency_ms": 242.82,
+      "response": {
+        "tool": "emotion",
+        "status": "success",
+        "primary_label": "Disgust",
+        "confidence": 0.9916254953684044,
+        "scores": {
+          "Angry": 0.004598732985608554,
+          "Disgust": 0.9916254953684044,
+          "Fearful": 0.0010295555699024197,
+          "Happy": 0.0015859902447728888,
+          "Neutral": 0.0001517162865809382,
+          "Sad": 0.0010085095447307927
+        },
+        "details": {
+          "model": "wav2vec2",
+          "model_version": "ser-v1",
+          "sample_rate": 16000,
+          "analyzed_seconds": 3.7704375,
+          "latency_ms": 242.82,
+          "duration_sec": 3.77,
+          "owner": "Christy Khalif\u00e9",
+          "primary_metric": "UAR",
+          "target": ">= 60% on held-out speakers",
+          "datasets": [
+            "RAVDESS",
+            "CREMA-D",
+            "TESS (training only)"
+          ]
+        },
+        "warnings": [
+          "Estimate of vocal emotional expression, not a psychological assessment. Scores are not externally calibrated."
+        ]
+      }
+    },
+    {
+      "max_score_delta": 1.3877705284937036e-07,
+      "corpus": "ravdess",
+      "path": "ravdess/Actor_16/03-01-06-01-01-01-16.wav",
+      "ground_truth": "fearful",
+      "prediction": "Fearful",
+      "confidence": 0.892276821514533,
+      "latency_ms": 294.91,
+      "response": {
+        "tool": "emotion",
+        "status": "success",
+        "primary_label": "Fearful",
+        "confidence": 0.892276821514533,
+        "scores": {
+          "Angry": 0.0009259841187692008,
+          "Disgust": 0.015629268328942042,
+          "Fearful": 0.892276821514533,
+          "Happy": 0.07693363477705285,
+          "Neutral": 0.0008936579683252312,
+          "Sad": 0.013340633292377595
+        },
+        "details": {
+          "model": "wav2vec2",
+          "model_version": "ser-v1",
+          "sample_rate": 16000,
+          "analyzed_seconds": 3.7036875,
+          "latency_ms": 294.91,
+          "duration_sec": 3.704,
+          "owner": "Christy Khalif\u00e9",
+          "primary_metric": "UAR",
+          "target": ">= 60% on held-out speakers",
+          "datasets": [
+            "RAVDESS",
+            "CREMA-D",
+            "TESS (training only)"
+          ]
+        },
+        "warnings": [
+          "Estimate of vocal emotional expression, not a psychological assessment. Scores are not externally calibrated."
+        ]
+      }
+    },
+    {
+      "max_score_delta": 8.851547776966839e-07,
+      "corpus": "ravdess",
+      "path": "ravdess/Actor_16/03-01-03-01-01-01-16.wav",
+      "ground_truth": "happy",
+      "prediction": "Happy",
+      "confidence": 0.7011305148452223,
+      "latency_ms": 166.98,
+      "response": {
+        "tool": "emotion",
+        "status": "success",
+        "primary_label": "Happy",
+        "confidence": 0.7011305148452223,
+        "scores": {
+          "Angry": 0.254292162256033,
+          "Disgust": 0.006113292697070936,
+          "Fearful": 0.0010457543039305063,
+          "Happy": 0.7011305148452223,
+          "Neutral": 0.031281814223141594,
+          "Sad": 0.006136461674601646
+        },
+        "details": {
+          "model": "wav2vec2",
+          "model_version": "ser-v1",
+          "sample_rate": 16000,
+          "analyzed_seconds": 3.70375,
+          "latency_ms": 166.98,
+          "duration_sec": 3.704,
+          "owner": "Christy Khalif\u00e9",
+          "primary_metric": "UAR",
+          "target": ">= 60% on held-out speakers",
+          "datasets": [
+            "RAVDESS",
+            "CREMA-D",
+            "TESS (training only)"
+          ]
+        },
+        "warnings": [
+          "Estimate of vocal emotional expression, not a psychological assessment. Scores are not externally calibrated."
+        ]
+      }
+    },
+    {
+      "max_score_delta": 3.761390192646985e-07,
+      "corpus": "ravdess",
+      "path": "ravdess/Actor_16/03-01-01-01-01-01-16.wav",
+      "ground_truth": "neutral",
+      "prediction": "Neutral",
+      "confidence": 0.8842991761390193,
+      "latency_ms": 192.98,
+      "response": {
+        "tool": "emotion",
+        "status": "success",
+        "primary_label": "Neutral",
+        "confidence": 0.8842991761390193,
+        "scores": {
+          "Angry": 0.06786480677145974,
+          "Disgust": 0.024738602818293504,
+          "Fearful": 0.0011422957980098554,
+          "Happy": 0.004911676609811642,
+          "Neutral": 0.8842991761390193,
+          "Sad": 0.01704344186340591
+        },
+        "details": {
+          "model": "wav2vec2",
+          "model_version": "ser-v1",
+          "sample_rate": 16000,
+          "analyzed_seconds": 3.7370625,
+          "latency_ms": 192.98,
+          "duration_sec": 3.737,
+          "owner": "Christy Khalif\u00e9",
+          "primary_metric": "UAR",
+          "target": ">= 60% on held-out speakers",
+          "datasets": [
+            "RAVDESS",
+            "CREMA-D",
+            "TESS (training only)"
+          ]
+        },
+        "warnings": [
+          "Estimate of vocal emotional expression, not a psychological assessment. Scores are not externally calibrated."
+        ]
+      }
+    },
+    {
+      "max_score_delta": 1.59849850134286e-07,
+      "corpus": "ravdess",
+      "path": "ravdess/Actor_16/03-01-04-01-01-01-16.wav",
+      "ground_truth": "sad",
+      "prediction": "Sad",
+      "confidence": 0.8079000886134757,
+      "latency_ms": 183.25,
+      "response": {
+        "tool": "emotion",
+        "status": "success",
+        "primary_label": "Sad",
+        "confidence": 0.8079000886134757,
+        "scores": {
+          "Angry": 0.011350779202167285,
+          "Disgust": 0.0535011710635707,
+          "Fearful": 0.048403614470174154,
+          "Happy": 0.07360006484985013,
+          "Neutral": 0.005244281800762023,
+          "Sad": 0.8079000886134757
+        },
+        "details": {
+          "model": "wav2vec2",
+          "model_version": "ser-v1",
+          "sample_rate": 16000,
+          "analyzed_seconds": 3.57025,
+          "latency_ms": 183.25,
+          "duration_sec": 3.57,
+          "owner": "Christy Khalif\u00e9",
+          "primary_metric": "UAR",
+          "target": ">= 60% on held-out speakers",
+          "datasets": [
+            "RAVDESS",
+            "CREMA-D",
+            "TESS (training only)"
+          ]
+        },
+        "warnings": [
+          "Estimate of vocal emotional expression, not a psychological assessment. Scores are not externally calibrated."
+        ]
+      }
+    }
+  ],
+  "checks": [
+    "health",
+    "twelve real held-out clips",
+    "six normalized scores",
+    "model identity",
+    "silence rejection",
+    "empty rejection",
+    "corrupt file rejection"
+  ]
+}
