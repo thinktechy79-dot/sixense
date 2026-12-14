@@ -33,5 +33,13 @@
   },
   "alarm_audioset_indices": [388, 310, 395, 399, 400],
   "alarm_threshold": 0.3,
-  "also_heard_threshold": 0.2
+  "also_heard_threshold": 0.2,
+  "evaluation": {
+    "owner": "Anthony Tabet",
+    "dataset": "UrbanSound8K (10 predefined folds)",
+    "primary_metric": "macro-F1, mean over the 10 predefined folds",
+    "target": ">= 0.80",
+    "result": "0.840 +- 0.035 (target met)",
+    "model_state": "Trained and evaluated: frozen PANNs CNN14 + linear head + street gate"
+  }
 }

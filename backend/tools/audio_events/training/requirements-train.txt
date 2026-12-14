@@ -22,3 +22,4 @@ jupyterlab
 ipykernel
 pytest
 httpx
+httpx2

@@ -2,9 +2,9 @@
 
     .venv/Scripts/python -I backend/tools/audio_events/training/src/make_demo_clips.py --out "<project>/demo_clips"
 
-Every clip comes from audio the street model never trained on (ESC-50) or that the cry detector never
-trained on (ESC-50 crying_baby), plus two composed scenes that show the event timeline. A README lists
-what each tool returns for each clip, produced by running the real predictors.
+Every clip comes from ESC-50, which the street model never trained on (the baby tool is a pretrained demo and
+trained on nothing), plus two composed scenes that show the event timeline. A README lists what each tool
+returns for each clip, produced by running the real predictors.
 """
 from __future__ import annotations
 
@@ -54,7 +54,8 @@ def main() -> None:
     esc = AudioStore(root, "esc50", SR)
     clips, sources = {}, {}
     for name, label, k in [("street_siren", "siren", 3), ("street_car_horn", "car_horn", 3), ("street_dog", "dog", 3),
-                           ("street_engine", "engine", 3), ("baby_crying", "crying_baby", 3)]:
+                           ("street_engine", "engine", 3), ("baby_crying", "crying_baby", 3),
+                           ("baby_not_crying_laughter", "laughing", 3)]:
         clips[name], sources[name] = pick(esc, label, k)
     wind, _ = pick(esc, "wind", 2)
     clips["street_scene_20s"] = scene([(4.0, trim(pick(esc, "siren", 5)[0]), 0.8), (11.0, trim(pick(esc, "car_horn", 6)[0]), 0.8),
@@ -62,7 +63,7 @@ def main() -> None:
     sources["street_scene_20s"] = "ESC-50 wind bed + siren (4 s), car horn (11 s), dog (15.5 s)"
     room = (np.random.default_rng(0).standard_normal(SR * 30) * 10 ** (-55 / 20)).astype(np.float32)
     clips["baby_room_30s"] = scene([(12.0, trim(pick(esc, "crying_baby", 7)[0]), 1.0)], 30.0, room, 1.0)
-    sources["baby_room_30s"] = "quiet room tone (-55 dBFS) with a held-out ESC-50 baby cry from 12 s"
+    sources["baby_room_30s"] = "quiet room tone (-55 dBFS) with an ESC-50 baby cry from 12 s"
     clips["silence_3s"] = np.zeros(3 * SR, np.float32)
     sources["silence_3s"] = "digital silence"
 
@@ -73,8 +74,8 @@ def main() -> None:
     street.load_model()
     baby.load_model()
     lines = ["Demo clips for street_sounds and baby_audio (16 kHz WAV). Upload them in the dashboard.",
-             "The street clips come from ESC-50, which the street model never trained on; the baby cries are",
-             "ESC-50 crying_baby clips held out from the cry detector's training. Speak into the mic to try speech.", ""]
+             "All clips come from ESC-50, which the street model never trained on. baby_audio is a pretrained",
+             "demo (cry vs. not crying only, nothing trained). Speak into the mic to try speech.", ""]
     for name, x in clips.items():
         sf.write(out / f"{name}.wav", x, SR)
         lines.append(f"{name}.wav  [{sources.get(name, '')}]")

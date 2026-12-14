@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import os
+import threading
 from functools import lru_cache
 from pathlib import Path
 
@@ -68,6 +69,7 @@ class Backbone:
         self.device = torch.device(device or default_device())
         self.batch_size = batch_size or (32 if self.device.type == "cuda" else 8)
         self.model = load_cnn14(name, find_backbone_checkpoint(name), self.device)
+        self._lock = threading.Lock()  # tools may share one instance across API worker threads
         if self.device.type == "cuda":  # pay CUDA/cuDNN start-up at server boot, not on the first request
             self(np.zeros((1, 4 * self.sample_rate), np.float32))
 
@@ -84,13 +86,26 @@ class Backbone:
                              benchmark_limit=getattr(cudnn, "benchmark_limit", 10), allow_tf32=False)
                  if self.device.type == "cuda" else contextlib.nullcontext())
         embeddings, probs = [], []
-        with torch.inference_mode(), exact:
+        with self._lock, torch.inference_mode(), exact:
             for i in range(0, len(windows), self.batch_size):
                 x = torch.from_numpy(np.array(windows[i:i + self.batch_size], dtype=np.float32)).to(self.device)
                 emb, logits = self.model(x)
                 embeddings.append(emb.float().cpu().numpy())
                 probs.append(torch.sigmoid(logits).float().cpu().numpy())
         return np.concatenate(embeddings), np.concatenate(probs)
+
+
+_SHARED: dict[tuple[str, str], Backbone] = {}
+_SHARED_LOCK = threading.Lock()
+
+
+def shared_backbone(name: str) -> Backbone:
+    """One Backbone per (network, device) for the whole process, so tools on the same network load it once."""
+    key = (name, default_device())
+    with _SHARED_LOCK:
+        if key not in _SHARED:
+            _SHARED[key] = Backbone(name, device=key[1])
+        return _SHARED[key]
 
 
 def prepare_audio(audio: np.ndarray, sample_rate: int, target_sr: int, max_s: float) -> tuple[np.ndarray, list[str], dict]:

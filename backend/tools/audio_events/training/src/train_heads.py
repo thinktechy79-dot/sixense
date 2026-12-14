@@ -24,12 +24,9 @@ from cv import run_cv  # noqa: E402
 from tasks import TASK_NAMES, load_task, save_oof  # noqa: E402
 
 GRIDS = {"linear": [0.3, 3.0, 10.0, 30.0], "mlp": [0.03, 0.3, 3.0]}  # AdamW weight decay
-EXPORT = {  # task -> (tool folder, file name)
-    "street": ("street_sounds", "street_head.npz"),
-    "baby_det": ("baby_audio", "baby_detector_head.npz"),
-    "baby_reason": ("baby_audio", "baby_reason_head.npz"),
-    "baby_reason3": ("baby_audio", "baby_reason3_head.npz"),
-}
+# task -> (tool folder, file name). Only the street head is served. The baby tasks are a supplementary
+# experiment: the team plan makes baby_audio a pretrained demo with nothing trained, so they are not exported.
+EXPORT = {"street": ("street_sounds", "street_head.npz")}
 
 
 class HeadModel:
@@ -152,7 +149,7 @@ def main() -> None:
     seed_everything(0)
     for name in args.tasks:
         results = {kind: run_task(root, name, kind, device) for kind in args.kinds}
-        if args.export:
+        if args.export and name in EXPORT:
             task = load_task(root, name)
             # pick the head type with the better mean per-fold macro-F1 (per clip for reason tasks)
             def mean_f1(r):

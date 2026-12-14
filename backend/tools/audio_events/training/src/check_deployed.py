@@ -6,9 +6,10 @@
    sees one) the GPU. Run it while nothing else uses the GPU.
 2. Street, cross-dataset: ESC-50 dog / siren / car_horn / engine clips (another dataset, never used to
    train the street model) -> share given the matching UrbanSound8K label.
-3. Baby, cross-source: the 40 held-out ESC-50 crying_baby clips -> share flagged "Baby crying"; and
-   ESC-50 baby-like sounds (laughing, coughing, sneezing, cat, ...) -> false-alarm share. (These ESC-50 negatives
-   were in the detector's training data, so that number is optimistic; the cry clips were never seen.)
+3. Baby (pretrained demo): the 40 ESC-50 crying_baby clips -> share flagged "Baby crying"; and ESC-50 baby-like
+   sounds (laughing, coughing, sneezing, cat, ...) -> false-alarm share. Nothing is trained; the one fitted number,
+   the cry threshold, was picked by baby_demo_spotcheck.py on a pool that holds 27 of these cry clips and 4 clips
+   of most decoy classes, so both shares are slightly optimistic. The spot-check sample is the reported number.
 Writes reports/metrics/deployed_checks.json.
 """
 from __future__ import annotations
