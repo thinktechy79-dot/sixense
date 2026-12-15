@@ -9,7 +9,6 @@ on:
   push:
     branches:
       - main
-      - feature/localization-gcc-phat
     paths:
       - "backend/core/interface.py"
       - "backend/tools/localization/**"
