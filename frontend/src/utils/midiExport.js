@@ -21,10 +21,10 @@ function textMetaEvent(text) {
 }
 
 function makeTrack(name, notes, channel, program) {
-  const events = [
-    { tick: 0, priority: -2, bytes: textMetaEvent(name) },
-    { tick: 0, priority: -1, bytes: [0xc0 | channel, program] },
-  ];
+  const events = [{ tick: 0, priority: -2, bytes: textMetaEvent(name) }];
+  if (Number.isInteger(program)) {
+    events.push({ tick: 0, priority: -1, bytes: [0xc0 | channel, program] });
+  }
 
   notes.forEach((note) => {
     const pitch = Number(note.midi);
@@ -70,7 +70,7 @@ function chunk(tag, payload) {
 export function createMidiFile(notes) {
   const tracksByInstrument = new Map();
   for (const note of notes || []) {
-    const instrument = note.instrument || 'Piano';
+    const instrument = note.instrument || 'Mix';
     if (!tracksByInstrument.has(instrument)) tracksByInstrument.set(instrument, []);
     tracksByInstrument.get(instrument).push(note);
   }
@@ -78,7 +78,7 @@ export function createMidiFile(notes) {
   const instruments = Array.from(tracksByInstrument.entries());
   const programs = { Piano: 0, Guitar: 24, Bass: 32, Vocals: 54, Other: 48 };
   const tracks = [conductorTrack(), ...instruments.map(([name, partNotes], index) => (
-    makeTrack(name, partNotes, index % 9, programs[name] ?? 0)
+    makeTrack(name, partNotes, index % 9, programs[name])
   ))];
   const header = [0x00, 0x01, (tracks.length >>> 8) & 0xff, tracks.length & 0xff, 0x01, 0xe0];
   const file = [...chunk('MThd', header), ...tracks.flatMap((track) => chunk('MTrk', track))];
