@@ -11,13 +11,6 @@ from g2p_en import G2p
 
 from core.interface import BaseAudioTool, PredictionResult
 
-for _pkg in ("averaged_perceptron_tagger_eng", "averaged_perceptron_tagger", "cmudict"):
-    try:
-        nltk.data.find(f"taggers/{_pkg}" if "tagger" in _pkg else f"corpora/{_pkg}")
-    except LookupError:
-        nltk.download(_pkg, quiet=True)
-
-
 ARPA_TO_IPA_CANDIDATES = {
     "AA": ["\u0251", "\u0251\u02d0", "\u0254", "\u0252", "a", "a\u02d0"],
     "AE": ["\u00e6", "\u00e6\u02d0"],
@@ -90,9 +83,18 @@ def _normalize_arpabet(phonemes: list[str]) -> list[str]:
         if base and base.isalpha():
             if base == "AX":
                 base = "AH"
-            if not out or out[-1] != base:
-                out.append(base)
+            out.append(base)
     return out
+
+
+def _phoneme_gop_score(
+    log_probs: np.ndarray, start: int, end: int, valid_ids: np.ndarray
+) -> float:
+    aligned = log_probs[start : end + 1, valid_ids]
+    if aligned.size == 0:
+        return 0.0
+    frame_probabilities = np.exp(aligned).sum(axis=1)
+    return float(np.clip(frame_probabilities.mean(), 0.0, 1.0))
 
 
 class PronunciationCoachTool(BaseAudioTool):
@@ -118,6 +120,19 @@ class PronunciationCoachTool(BaseAudioTool):
         """Load pretrained Wav2Vec2 phoneme model and G2P converter once at startup."""
         if self.model is not None:
             return
+
+        packages = (
+            "averaged_perceptron_tagger_eng",
+            "averaged_perceptron_tagger",
+            "cmudict",
+        )
+        for package in packages:
+            try:
+                nltk.data.find(
+                    f"taggers/{package}" if "tagger" in package else f"corpora/{package}"
+                )
+            except LookupError:
+                nltk.download(package, quiet=True)
 
         self.g2p = G2p()
         self.processor = Wav2Vec2Processor.from_pretrained(self.model_id)
@@ -302,31 +317,27 @@ class PronunciationCoachTool(BaseAudioTool):
         pred_ids = np.argmax(log_probs, axis=-1)
         raw_ipa = self.processor.batch_decode(pred_ids[None, :])[0]
 
-        T = log_probs.shape[0]
         spans = self._ctc_viterbi_align(log_probs, expected)
 
         alignment = []
         phoneme_scores = {}
         for idx, (ph, (t0, t1)) in enumerate(zip(expected, spans)):
-            w0 = max(0, t0 - 1)
-            w1 = min(T, t1 + 2)
-            seg = log_probs[w0:w1]
             valid_ids = self.arpa_to_ids.get(ph, self.non_blank_ids)
 
-            target_lp = float(seg[:, valid_ids].max())
-            gop_score = round(float(np.clip(np.exp(target_lp), 0.0, 1.0)), 3)
+            gop_score = round(_phoneme_gop_score(log_probs, t0, t1, valid_ids), 3)
             phoneme_scores[f"{idx + 1}. {ph}"] = gop_score
 
             if gop_score >= self.error_threshold:
                 alignment.append({"type": "correct", "expected": ph, "predicted": ph, "score": gop_score})
             else:
-                best_non_blank = seg[:, self.non_blank_ids]
-                max_nb_prob = float(np.exp(best_non_blank.max()))
+                aligned = log_probs[t0 : t1 + 1, self.non_blank_ids]
+                non_blank_probabilities = np.exp(aligned)
+                mean_non_blank_probabilities = non_blank_probabilities.mean(axis=0)
+                max_nb_prob = float(mean_non_blank_probabilities.max(initial=0.0))
                 if max_nb_prob < 0.15:
                     alignment.append({"type": "deletion", "expected": ph, "predicted": None, "score": gop_score})
                 else:
-                    flat_idx = int(np.argmax(best_non_blank))
-                    col_idx = flat_idx % len(self.non_blank_ids)
+                    col_idx = int(np.argmax(mean_non_blank_probabilities))
                     best_tok = self.id_to_token.get(int(self.non_blank_ids[col_idx]), "")
                     heard_arpa = IPA_TO_ARPA_PRIMARY.get(best_tok, ph)
                     op_type = "substitution" if heard_arpa != ph else "deletion"
