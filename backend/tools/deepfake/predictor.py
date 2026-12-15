@@ -17,13 +17,35 @@ class DeepfakeDetectionTool(BaseAudioTool):
         # Member extension point: load trained ASVspoof 2021 spoofing weights here.
         pass
 
-    def predict(self, audio: np.ndarray, sample_rate: int, **kwargs) -> PredictionResult:
-        mono = np.asarray(audio, dtype=np.float32).reshape(-1)
-        if mono.size == 0:
-            raise ValueError("The uploaded audio contains no samples.")
+    def _error_result(self, message: str) -> PredictionResult:
+        return PredictionResult(
+            tool=self.tool_name,
+            status="error",
+            primary_label="Detection unavailable",
+            confidence=0.0,
+            warnings=[message],
+        )
 
-        duration_sec = round(len(mono) / sample_rate, 3)
+    def predict(self, audio: np.ndarray, sample_rate: int, **kwargs) -> PredictionResult:
+        try:
+            mono = np.asarray(audio, dtype=np.float32).reshape(-1)
+        except (TypeError, ValueError, OverflowError):
+            return self._error_result("Audio samples must be numeric.")
+        if mono.size == 0:
+            return self._error_result("The uploaded audio contains no samples.")
+        if not np.isfinite(mono).all():
+            return self._error_result("Audio contains non-finite samples.")
+        try:
+            sr = int(sample_rate)
+        except (TypeError, ValueError, OverflowError):
+            return self._error_result("Sample rate must be a positive integer.")
+        if sr <= 0 or sr != sample_rate:
+            return self._error_result("Sample rate must be a positive integer.")
+
+        duration_sec = round(len(mono) / sr, 3)
         rms = float(np.sqrt(np.mean(mono * mono)))
+        if rms < 1e-6:
+            return self._error_result("Audio is silent; spoof detection is unavailable.")
         spectrum = np.abs(np.fft.rfft(mono * np.hanning(len(mono)))) if len(mono) > 1 else np.array([0.0])
         spectral_flatness = float(np.exp(np.mean(np.log(spectrum + 1e-10))) /
                                   max(np.mean(spectrum), 1e-10))
