@@ -1,0 +1,100 @@
+{
+  "clips_per_class": 1000,
+  "conditions": {
+    "Clean (original clip)": {
+      "la_eval": {
+        "eer": 0.014,
+        "human_called_ai": 0.011,
+        "ai_called_human": 0.015
+      },
+      "itw": {
+        "eer": 0.06799999999999995,
+        "human_called_ai": 0.039,
+        "ai_called_human": 0.149
+      }
+    },
+    "Silence at the ends removed": {
+      "la_eval": {
+        "eer": 0.026,
+        "human_called_ai": 0.082,
+        "ai_called_human": 0.013
+      },
+      "itw": {
+        "eer": 0.06499999999999995,
+        "human_called_ai": 0.039,
+        "ai_called_human": 0.14
+      }
+    },
+    "Background noise, 20 dB below the voice": {
+      "la_eval": {
+        "eer": 0.028000000000000025,
+        "human_called_ai": 0.178,
+        "ai_called_human": 0.008
+      },
+      "itw": {
+        "eer": 0.086,
+        "human_called_ai": 0.08,
+        "ai_called_human": 0.1
+      }
+    },
+    "Background noise, 10 dB below the voice": {
+      "la_eval": {
+        "eer": 0.039,
+        "human_called_ai": 0.093,
+        "ai_called_human": 0.023
+      },
+      "itw": {
+        "eer": 0.131,
+        "human_called_ai": 0.134,
+        "ai_called_human": 0.13
+      }
+    },
+    "MP3 / OGG compression": {
+      "la_eval": {
+        "eer": 0.013,
+        "human_called_ai": 0.047,
+        "ai_called_human": 0.004
+      },
+      "itw": {
+        "eer": 0.074,
+        "human_called_ai": 0.05,
+        "ai_called_human": 0.121
+      }
+    },
+    "Phone-like quality": {
+      "la_eval": {
+        "eer": 0.016,
+        "human_called_ai": 0.018,
+        "ai_called_human": 0.015
+      },
+      "itw": {
+        "eer": 0.061,
+        "human_called_ai": 0.034,
+        "ai_called_human": 0.139
+      }
+    },
+    "Only 2 seconds": {
+      "la_eval": {
+        "eer": 0.025,
+        "human_called_ai": 0.046,
+        "ai_called_human": 0.015
+      },
+      "itw": {
+        "eer": 0.07799999999999996,
+        "human_called_ai": 0.067,
+        "ai_called_human": 0.114
+      }
+    }
+  },
+  "voices_refused_by_speech_check": {
+    "la_eval": 0.001,
+    "itw": 0.01
+  },
+  "seconds": {
+    "cuda, 10 s clip": 0.047146599972620606,
+    "cuda, 60 s clip": 0.38814129994716495,
+    "cpu, 10 s clip": 1.8409920999547467,
+    "cpu, 60 s clip": 12.424953100038692
+  },
+  "machine": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+}

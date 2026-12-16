@@ -13,6 +13,27 @@ EPS = 1e-12
 SILENCE_LEVEL = 1e-6  # |x| below this (-120 dBFS) counts as digital silence
 
 
+def input_error(audio, sample_rate) -> str | None:
+    """Why this audio cannot be analysed, in one sentence, or None when it is fine.
+
+    The tools call this first. Without it, a corrupt recording would be read as silence, and the baby tool
+    would answer "Quiet room" when in fact it heard nothing.
+    """
+    try:
+        x = np.asarray(audio, dtype=np.float32)
+    except (TypeError, ValueError, OverflowError):
+        return "Audio samples must be numeric."
+    if x.size == 0:
+        return "The uploaded audio contains no samples."
+    if not np.isfinite(x).all():
+        return "Audio contains non-finite samples (the file is probably corrupt)."
+    try:
+        valid_rate = int(sample_rate) == sample_rate and sample_rate > 0
+    except (TypeError, ValueError, OverflowError):
+        valid_rate = False
+    return None if valid_rate else "Sample rate must be a positive integer."
+
+
 def to_mono_float32(audio: np.ndarray) -> np.ndarray:
     """Accept (samples,) or (channels, samples); return finite mono float32."""
     x = np.asarray(audio, dtype=np.float32)

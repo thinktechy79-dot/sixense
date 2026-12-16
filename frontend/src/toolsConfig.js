@@ -10,7 +10,7 @@ export const SIXENSE_TOOLS = [
   {
     id: 'deepfake',
     name: 'Voice Cloning & Deepfake Detection',
-    owner: 'Christophe Al Kassis',
+    owner: 'Anthony Tabet',
     description: 'Verify whether speech is genuine human audio or AI-cloned/spoofed.',
     acceptsMultichannel: false,
     needsReferenceText: false,

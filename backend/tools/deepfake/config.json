@@ -1,0 +1,27 @@
+{
+  "status": "prototype",
+  "weights": "weights/deepfake_model.npz",
+  "max_duration_s": 60,
+  "silence_dbfs": -80.0,
+  "short_clip_s": 2.0,
+  "speech_audioset_index": 0,
+  "speech_threshold": 0.2,
+  "uncertain_between": [
+    0.2,
+    0.8
+  ],
+  "calibration": {
+    "slope": 1.28,
+    "offset": 3.9847
+  },
+  "disclaimer": "This is an estimate, not proof. Do not use it as a security check.",
+  "evaluation": {
+    "owner": "Anthony Tabet",
+    "dataset": "Trained on ASVspoof 2019 LA train + Fake-or-Real train; tested on ASVspoof 2019 LA eval",
+    "primary_metric": "Equal Error Rate (EER), lower is better",
+    "target": "< 5% on the ASVspoof 2019 LA evaluation set",
+    "result": "1.00% (target met)",
+    "real_world_test": "In-the-Wild EER 7.36% (goal <= 20%, met)",
+    "model_state": "Trained and evaluated: wav2vec 2.0 XLS-R (first 6 layers) fine-tuned with LoRA + linear classifier"
+  }
+}

@@ -14,7 +14,7 @@ sixense-monorepo/
 │   │   └── preprocessing.py        # Shared audio loading, resampling & Mel/MFCC helpers
 │   └── tools/
 │       ├── street_sounds/          # Owner: Anthony Tabet
-│       ├── deepfake/               # Owner: Christophe Al Kassis
+│       ├── deepfake/               # Owner: Anthony Tabet
 │       ├── baby_audio/             # Owner: Anthony Tabet
 │       ├── emotion/                # Owner: Christy Khalifé
 │       ├── localization/           # Owner: Anthony-Charbel Rouhana Younes
