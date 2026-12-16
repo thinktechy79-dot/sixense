@@ -20,13 +20,40 @@ Recall was highest for angry (89.4%) and lowest for sad (55.1%). The model label
 
 ## Run in the existing backend
 
-Use a separate environment, preferably Python 3.12. Run the following from the repository’s `backend` directory. The tested PyTorch build was 2.15.0+cpu. Use the official CPU wheel if appropriate. Install the other tools' dependencies and checkpoints as documented by their owners for a full dashboard run.
+From `backend/`, create and activate a fresh virtual environment. Choose one installation below. Install other tools' dependencies and checkpoints as documented by their owners.
+
+**Emotion without music transcription (Python 3.12)**
 
 ```sh
 python -m pip install -r requirements.txt -r tools/emotion/requirements-ser.txt
+```
+
+**Emotion with music transcription (Python 3.11)**
+
+Use a checkout that includes the music requirements. Install both tools together with NumPy 1.26.4, which meets SciPy 1.17's minimum and music's `numpy<2` constraint. Check the combined environment on the demo machine before the pitch.
+
+```sh
+python -m pip install -r requirements.txt -r tools/emotion/requirements-ser.txt -r tools/music_transcription/requirements.txt numpy==1.26.4
+```
+
+**Check either installation**
+
+```sh
+python -m pip check
 python -m tools.emotion.setup_weights
 python -m tools.emotion.verify_evidence
 python -m pytest -q tools/emotion
+```
+
+The evidence check reads saved predictions. A successful health response only confirms the server is running. To exercise the trained weights without starting other tools, run the following command on a short, non-silent speech recording you have permission to use. Look for `wav2vec2` in the model details and six scores summing to one.
+
+```sh
+python -m tools.emotion.ser.inference sample.wav --artifacts tools/emotion/artifacts
+```
+
+Start the API from `backend/`.
+
+```sh
 python -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -41,6 +68,8 @@ The setup command first joins the three tracked checkpoint parts and verifies th
 The dashboard calls the shared mono decoder, then `SpeechEmotionTool.predict`. The backend returns `PredictionResult` with the highest class, normalized scores, analyzed duration, model identity and warnings. Audio shorter than 250 ms, constant input and silence produce no scores. For long audio only the central four seconds are analyzed. A subsecond clip or a top score below 0.50 triggers a warning. The warning cutoff is heuristic. In the test set, 138 low-score clips had accuracy 39.9% and 1180 remaining clips had accuracy 79.5%. Do not interpret the scores as calibrated probabilities.
 
 ## Reproduce or audit
+
+For training, use a separate Python 3.12 environment. Add `numpy==2.3.5` to the emotion-only install command to match the recorded run. The tested PyTorch build was 2.15.0+cpu. See `evidence/selection.json` for the recorded versions.
 
 The executed `SIXENSE_SER.ipynb` recomputes the reported results from per-clip predictions. Its optional full-run branch invokes the same staged runner as the command below. The complete run needs the main SIXENSE checkout, network access, a new directory outside the backend and about 12 GB of free disk. The CPU implementation uses cached states to avoid recomputing the first ten transformer blocks every epoch.
 
