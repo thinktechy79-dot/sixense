@@ -93,7 +93,7 @@ class MusicTranscriptionTool(BaseAudioTool):
             "other": ("Other", "grand"),
         }
         if instrument_mode == "mix":
-            part_notes = {"Piano": self._transcribe_notes(waveform, sample_rate)}
+            part_notes = {"Mix": self._transcribe_notes(waveform, sample_rate)}
             stem_rms_ratios = {}
         elif instrument_mode == "all":
             from tools.music_transcription.separator import separate_stems

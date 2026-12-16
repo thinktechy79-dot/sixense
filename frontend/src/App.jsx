@@ -32,7 +32,7 @@ export default function App() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const [instrumentMode, setInstrumentMode] = useState('all');
+  const [instrumentMode, setInstrumentMode] = useState('mix');
 
   const playSound = (type) => {
     if (soundEnabled) playUiSound(type);
@@ -240,7 +240,7 @@ export default function App() {
                     onChange={(e) => setInstrumentMode(e.target.value)}
                     disabled={loading}
                   >
-                    <option value="all">All separated parts (recommended)</option>
+                    <option value="all">All separated parts (requires Demucs)</option>
                     <option value="piano">Piano part</option>
                     <option value="guitar">Guitar part</option>
                     <option value="bass">Bass part</option>
