@@ -16,7 +16,7 @@
   },
   "disclaimer": "This is an estimate, not proof. Do not use it as a security check.",
   "evaluation": {
-    "owner": "Christophe Al Kassis",
+    "owner": "Anthony Tabet",
     "dataset": "Trained on ASVspoof 2019 LA train + Fake-or-Real train; tested on ASVspoof 2019 LA eval",
     "primary_metric": "Equal Error Rate (EER), lower is better",
     "target": "< 5% on the ASVspoof 2019 LA evaluation set",
