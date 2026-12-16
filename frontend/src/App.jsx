@@ -5,6 +5,7 @@ import {
   BrainCircuit,
   ChevronRight,
   Disc3,
+  Heart,
   Loader2,
   MapPin,
   Mic2,
@@ -12,7 +13,6 @@ import {
   ShieldCheck,
   Sparkles,
   Siren,
-  User,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -173,7 +173,6 @@ export default function App() {
                   <span className="tool-icon"><ToolIcon className="w-5 h-5" /></span>
                   <span className="tool-copy">
                     <strong>{tool.name}</strong>
-                    <small>{tool.owner}</small>
                   </span>
                   <ChevronRight className="tool-arrow w-4 h-4" />
                 </button>
@@ -190,10 +189,6 @@ export default function App() {
                 <span className="eyebrow">Active model</span>
                 <h1>{selectedTool.name}</h1>
               </div>
-            </div>
-            <div className="owner-chip">
-              <User className="w-3.5 h-3.5" />
-              <span>{selectedTool.owner}</span>
             </div>
           </div>
 
@@ -327,6 +322,29 @@ export default function App() {
           </div>
         </section>
       </main>
+
+      <footer className="site-footer">
+        <div className="site-footer-content">
+          <div className="site-footer-copy">
+            <p>
+              Crafted <span className="footer-with-heart">with<Heart className="footer-heart" aria-hidden="true" /></span> by the SIXENSE team for the Samsung Innovation Campus
+            </p>
+            <p className="site-footer-names">
+              Anthony Tabet · Anthony-Charbel Rouhana Younes · Christy Khalifé · Michael Osta · Mohammad Assaf
+            </p>
+          </div>
+          <div className="footer-brand" aria-label="SIXENSE">
+          <svg className="footer-logo" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="10" width="2" height="4" />
+            <rect x="7" y="6" width="2" height="12" />
+            <rect x="11" y="3" width="2" height="18" />
+            <rect x="15" y="8" width="2" height="8" />
+            <rect x="19" y="6" width="2" height="12" />
+          </svg>
+            <span>SIXENSE</span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

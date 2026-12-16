@@ -2,7 +2,6 @@ export const SIXENSE_TOOLS = [
   {
     id: 'street_sounds',
     name: 'Street Sound Detection',
-    owner: 'Anthony Tabet',
     description: 'Detect sirens, car horns, and alarms to improve street safety awareness.',
     acceptsMultichannel: false,
     needsReferenceText: false,
@@ -10,7 +9,6 @@ export const SIXENSE_TOOLS = [
   {
     id: 'deepfake',
     name: 'Voice Cloning & Deepfake Detection',
-    owner: 'Anthony Tabet with help of Anthony-Charbel Rouhana Younes',
     description: 'Verify whether speech is genuine human audio or AI-cloned/spoofed.',
     acceptsMultichannel: false,
     needsReferenceText: false,
@@ -18,7 +16,6 @@ export const SIXENSE_TOOLS = [
   {
     id: 'baby_audio',
     name: 'Baby Cry Detection',
-    owner: 'Anthony Tabet',
     description: 'Use a sliding audio window to detect baby crying; this demo does not infer the reason for crying.',
     acceptsMultichannel: false,
     needsReferenceText: false,
@@ -26,7 +23,6 @@ export const SIXENSE_TOOLS = [
   {
     id: 'emotion',
     name: 'Speech Emotion Recognition',
-    owner: 'Christy Khalifé',
     description: 'Classify emotional states (happy, sad, angry, neutral) from voice.',
     acceptsMultichannel: false,
     needsReferenceText: false,
@@ -34,7 +30,6 @@ export const SIXENSE_TOOLS = [
   {
     id: 'localization',
     name: 'Sound Source Localization',
-    owner: 'Anthony-Charbel Rouhana Younes',
     description: 'Estimate azimuth from multichannel array audio using GCC-PHAT time-delay estimation.',
     acceptsMultichannel: true,
     needsReferenceText: false,
@@ -42,7 +37,6 @@ export const SIXENSE_TOOLS = [
   {
     id: 'music_transcription',
     name: 'Music Transcription',
-    owner: 'Michael Osta',
     description: 'Convert instrumental music recordings into symbolic musical notes.',
     acceptsMultichannel: false,
     needsReferenceText: false,
@@ -50,7 +44,6 @@ export const SIXENSE_TOOLS = [
   {
     id: 'pronunciation',
     name: 'AI Pronunciation Coach',
-    owner: 'Mohammad Assaf',
     description: 'Assess spoken pronunciation against a target phrase with phonetic feedback.',
     acceptsMultichannel: false,
     needsReferenceText: true,
