@@ -1,0 +1,682 @@
+{
+  "clips": [
+    "01_Rachmaninoff_Etude_Tableaux_Opus_33_No_3_",
+    "02_Chopin_Nocturne_in_C_Minor_Op_48_No",
+    "03_Bach_Prelude_and_Fugue_in_F_sharp",
+    "04_Scriabin_Two_Impromptus_Op_14_Complet",
+    "05_Schubert_Moment_Musical_Op_94_No_1_in",
+    "Track00002",
+    "Track00009",
+    "Track00013",
+    "Track00014",
+    "Track00016"
+  ],
+  "default": {
+    "onset_threshold": 0.5,
+    "frame_threshold": 0.3,
+    "min_note_length_ms": 127.7,
+    "min_velocity": 0,
+    "mean_f1": 0.5728212763294291,
+    "mean_precision": 0.5704749209639584,
+    "mean_recall": 0.5895149370074302
+  },
+  "best": {
+    "onset_threshold": 0.6,
+    "frame_threshold": 0.2,
+    "min_note_length_ms": 58.0,
+    "min_velocity": 40,
+    "mean_f1": 0.6303754398866308,
+    "mean_precision": 0.6741165001695826,
+    "mean_recall": 0.6053329886403587
+  },
+  "all": [
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 40,
+      "mean_f1": 0.6303754398866308,
+      "mean_precision": 0.6741165001695826,
+      "mean_recall": 0.6053329886403587
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 40,
+      "mean_f1": 0.6207336974619684,
+      "mean_precision": 0.6835647312761282,
+      "mean_recall": 0.5829802105362824
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 40,
+      "mean_f1": 0.6163705914289863,
+      "mean_precision": 0.7072978635772281,
+      "mean_recall": 0.5662175809309032
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 40,
+      "mean_f1": 0.6086733530517279,
+      "mean_precision": 0.7128453697679252,
+      "mean_recall": 0.5511494995102373
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 40,
+      "mean_f1": 0.6064001325772342,
+      "mean_precision": 0.5986115917994753,
+      "mean_recall": 0.6216779064946907
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 50,
+      "mean_f1": 0.6040346597395988,
+      "mean_precision": 0.677866130755881,
+      "mean_recall": 0.5580736553663923
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 0,
+      "mean_f1": 0.6009967157467275,
+      "mean_precision": 0.581696901160111,
+      "mean_recall": 0.6382224228980247
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 40,
+      "mean_f1": 0.598394625852882,
+      "mean_precision": 0.5867896959015672,
+      "mean_recall": 0.6258910559237251
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 40,
+      "mean_f1": 0.5962100210492227,
+      "mean_precision": 0.6153909997031203,
+      "mean_recall": 0.5873894609639865
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 50,
+      "mean_f1": 0.5958999894439212,
+      "mean_precision": 0.7086301589814128,
+      "mean_recall": 0.5333096358256927
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 0,
+      "mean_f1": 0.5891382856084217,
+      "mean_precision": 0.620350703365349,
+      "mean_recall": 0.5743429986197618
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 0,
+      "mean_f1": 0.5889333248276547,
+      "mean_precision": 0.6006010546379137,
+      "mean_recall": 0.5988938576810895
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 40,
+      "mean_f1": 0.5889151062410415,
+      "mean_precision": 0.6201398616630798,
+      "mean_recall": 0.5741389169871087
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 40,
+      "mean_f1": 0.5882912217385879,
+      "mean_precision": 0.6051503182309038,
+      "mean_recall": 0.5929203175257121
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 0,
+      "mean_f1": 0.5872987840018745,
+      "mean_precision": 0.6181664527151906,
+      "mean_recall": 0.5777593573771382
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 40,
+      "mean_f1": 0.5861471841647503,
+      "mean_precision": 0.6221285879735945,
+      "mean_recall": 0.5720639759146624
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 50,
+      "mean_f1": 0.5841885568862824,
+      "mean_precision": 0.6224827658387799,
+      "mean_recall": 0.5634329539927282
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 50,
+      "mean_f1": 0.5829018583613924,
+      "mean_precision": 0.6822655499740404,
+      "mean_recall": 0.5246995037357587
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 0,
+      "mean_f1": 0.5828296328923461,
+      "mean_precision": 0.527599148751537,
+      "mean_recall": 0.6630218773772855
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 50,
+      "mean_f1": 0.5822952449347147,
+      "mean_precision": 0.6082912252543475,
+      "mean_recall": 0.5667075570905743
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 0,
+      "mean_f1": 0.5821513925725402,
+      "mean_precision": 0.5733417445093877,
+      "mean_recall": 0.5995047680763566
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 40,
+      "mean_f1": 0.5819897606437122,
+      "mean_precision": 0.5749987767590617,
+      "mean_recall": 0.5979055863075963
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 0,
+      "mean_f1": 0.5802163989893403,
+      "mean_precision": 0.5401480095940021,
+      "mean_recall": 0.6465447995426077
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 40,
+      "mean_f1": 0.5795231212299747,
+      "mean_precision": 0.5356503501054218,
+      "mean_recall": 0.6414554279560953
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 50,
+      "mean_f1": 0.5775469971458727,
+      "mean_precision": 0.7122932840544192,
+      "mean_recall": 0.506839362581925
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 40,
+      "mean_f1": 0.5773363575052721,
+      "mean_precision": 0.6421865580565609,
+      "mean_recall": 0.5469553241854432
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 0,
+      "mean_f1": 0.5770817698464092,
+      "mean_precision": 0.6381500058122358,
+      "mean_recall": 0.549116845549419
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 0,
+      "mean_f1": 0.5764047700403874,
+      "mean_precision": 0.6356914164578519,
+      "mean_recall": 0.5448487566078345
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 40,
+      "mean_f1": 0.5764047700403874,
+      "mean_precision": 0.6356914164578519,
+      "mean_recall": 0.5448487566078345
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 50,
+      "mean_f1": 0.5746133932162787,
+      "mean_precision": 0.6379128306877537,
+      "mean_recall": 0.5401673608055744
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 50,
+      "mean_f1": 0.5741983489831837,
+      "mean_precision": 0.5786592780330302,
+      "mean_recall": 0.5787026345786317
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 0,
+      "mean_f1": 0.5728212763294291,
+      "mean_precision": 0.5704749209639584,
+      "mean_recall": 0.5895149370074302
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 40,
+      "mean_f1": 0.5721731944601499,
+      "mean_precision": 0.5762252128662959,
+      "mean_recall": 0.5813153535402515
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 50,
+      "mean_f1": 0.5707180801112415,
+      "mean_precision": 0.72179598688247,
+      "mean_recall": 0.4872184637010541
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 0,
+      "mean_f1": 0.566736796762321,
+      "mean_precision": 0.5533632170093167,
+      "mean_recall": 0.6030863636322581
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 50,
+      "mean_f1": 0.5632347707758906,
+      "mean_precision": 0.6248164654672179,
+      "mean_recall": 0.5246879586292255
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 50,
+      "mean_f1": 0.5592720619517803,
+      "mean_precision": 0.7264763565888577,
+      "mean_recall": 0.47055890334088446
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 50,
+      "mean_f1": 0.5587269073714703,
+      "mean_precision": 0.6404488686288079,
+      "mean_recall": 0.5057050393555269
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 0,
+      "mean_f1": 0.5562802259464625,
+      "mean_precision": 0.49110122994413014,
+      "mean_recall": 0.6571468331722269
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 0,
+      "mean_f1": 0.5545446968497255,
+      "mean_precision": 0.6437977206238754,
+      "mean_recall": 0.5042022041314441
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 40,
+      "mean_f1": 0.5545446968497255,
+      "mean_precision": 0.6437977206238754,
+      "mean_recall": 0.5042022041314441
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 50,
+      "mean_f1": 0.5524372093040658,
+      "mean_precision": 0.7618406239844091,
+      "mean_recall": 0.45525146943869244
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 50,
+      "mean_f1": 0.5522259493085835,
+      "mean_precision": 0.645529041890115,
+      "mean_recall": 0.49934136260958484
+    },
+    {
+      "onset_threshold": 0.6,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 0,
+      "mean_f1": 0.5504367938417427,
+      "mean_precision": 0.4691874463962521,
+      "mean_recall": 0.6851821369511949
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 40,
+      "mean_f1": 0.5458216193670884,
+      "mean_precision": 0.6006547578952143,
+      "mean_recall": 0.513748459604091
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 0,
+      "mean_f1": 0.5457396757848869,
+      "mean_precision": 0.6003989442848239,
+      "mean_recall": 0.513748459604091
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 0,
+      "mean_f1": 0.5442029886363184,
+      "mean_precision": 0.6594818593174017,
+      "mean_recall": 0.48390670423231114
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 40,
+      "mean_f1": 0.5442029886363184,
+      "mean_precision": 0.6594818593174017,
+      "mean_recall": 0.48390670423231114
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 50,
+      "mean_f1": 0.5441341235284411,
+      "mean_precision": 0.7621873663064381,
+      "mean_recall": 0.44451376914593216
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 50,
+      "mean_f1": 0.5432887765649803,
+      "mean_precision": 0.6615568072817033,
+      "mean_recall": 0.48137179492887683
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 50,
+      "mean_f1": 0.5410847633277541,
+      "mean_precision": 0.6512315750325909,
+      "mean_recall": 0.4752977420978219
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 40,
+      "mean_f1": 0.540964085022332,
+      "mean_precision": 0.47946786373210265,
+      "mean_recall": 0.6283563026505945
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 50,
+      "mean_f1": 0.540248286916341,
+      "mean_precision": 0.6020009546825088,
+      "mean_recall": 0.5035689412426311
+    },
+    {
+      "onset_threshold": 0.7,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 0,
+      "mean_f1": 0.5356817635597165,
+      "mean_precision": 0.47822795815275787,
+      "mean_recall": 0.630608427431223
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 40,
+      "mean_f1": 0.5315258106063945,
+      "mean_precision": 0.4820844405115524,
+      "mean_recall": 0.6018769965785278
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 40,
+      "mean_f1": 0.5313987300117878,
+      "mean_precision": 0.5051465263312371,
+      "mean_recall": 0.5682396008573937
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 0,
+      "mean_f1": 0.5307480318289455,
+      "mean_precision": 0.47926494384165297,
+      "mean_recall": 0.6034761783472883
+    },
+    {
+      "onset_threshold": 0.5,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 0,
+      "mean_f1": 0.5299102846859663,
+      "mean_precision": 0.42712856622599993,
+      "mean_recall": 0.7142530514417287
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 0,
+      "mean_f1": 0.5251335409124726,
+      "mean_precision": 0.43667249746312675,
+      "mean_recall": 0.6723326769575848
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 50,
+      "mean_f1": 0.5241584371887181,
+      "mean_precision": 0.4943859748141919,
+      "mean_recall": 0.563922340212888
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 50,
+      "mean_f1": 0.5238280727112313,
+      "mean_precision": 0.4856796644388748,
+      "mean_recall": 0.5779400321355234
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 40,
+      "mean_f1": 0.5226821886908454,
+      "mean_precision": 0.44504044049607866,
+      "mean_recall": 0.64514033274766
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 0,
+      "mean_f1": 0.5180906416781811,
+      "mean_precision": 0.48208009983684363,
+      "mean_recall": 0.5732627412074885
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 40,
+      "mean_f1": 0.5179569861969222,
+      "mean_precision": 0.48950072886376184,
+      "mean_recall": 0.5623949869259579
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 50,
+      "mean_f1": 0.5129766003029865,
+      "mean_precision": 0.5163655958348727,
+      "mean_recall": 0.5170304025499821
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.3,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 50,
+      "mean_f1": 0.5065646253634577,
+      "mean_precision": 0.5237334268333106,
+      "mean_recall": 0.5002451190384493
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 0,
+      "mean_f1": 0.4923478785857185,
+      "mean_precision": 0.40674513612393515,
+      "mean_recall": 0.638212799189257
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 50,
+      "mean_f1": 0.4911454695876067,
+      "mean_precision": 0.5363237172792532,
+      "mean_recall": 0.46217139584981143
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 40,
+      "mean_f1": 0.48950241969071195,
+      "mean_precision": 0.5039277168893279,
+      "mean_recall": 0.487233718648236
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 0,
+      "mean_f1": 0.4890691716047083,
+      "mean_precision": 0.502849746043549,
+      "mean_recall": 0.487233718648236
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.4,
+      "min_note_length_ms": 127.7,
+      "min_velocity": 50,
+      "mean_f1": 0.4829851556135697,
+      "mean_precision": 0.5052806501616215,
+      "mean_recall": 0.4741102306014059
+    },
+    {
+      "onset_threshold": 0.4,
+      "frame_threshold": 0.2,
+      "min_note_length_ms": 58.0,
+      "min_velocity": 0,
+      "mean_f1": 0.4722415085698334,
+      "mean_precision": 0.35422713881972584,
+      "mean_recall": 0.727771697886888
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "settings": {
+    "data_dir": "tools\\music_transcription\\eval_data",
+    "clip_start": "30.0",
+    "clip_seconds": "30.0",
+    "tolerance": "0.05",
+    "methods": "main",
+    "max_clips": "10"
+  },
+  "target_f1": 0.7,
+  "summary": {
+    "main": {
+      "label": "Basic Pitch (predictor.py)",
+      "clips": 10,
+      "mean_f1": 0.7639108197413732,
+      "std_f1": 0.085249762627547,
+      "mean_precision": 0.8443588672320098,
+      "mean_recall": 0.7132704747477778,
+      "mean_onset_only_f1": 0.8087672019869536,
+      "mean_with_offset_f1": 0.15396593792286295
+    }
+  },
+  "per_clip": [
+    {
+      "clip": "01_Chopin_Nocturne_in_B_Major_Op_9_No_",
+      "method": "main",
+      "ref_notes": 171,
+      "est_notes": 194,
+      "seconds": 0.79,
+      "precision": 0.7628865979381443,
+      "recall": 0.8654970760233918,
+      "f1": 0.810958904109589,
+      "onset_only_f1": 0.843835616438356,
+      "with_offset_f1": 0.15342465753424656
+    },
+    {
+      "clip": "02_Rachmaninoff_Etude_Tableau_Op_39_No_5",
+      "method": "main",
+      "ref_notes": 479,
+      "est_notes": 279,
+      "seconds": 0.58,
+      "precision": 0.8028673835125448,
+      "recall": 0.46764091858037576,
+      "f1": 0.5910290237467019,
+      "onset_only_f1": 0.662269129287599,
+      "with_offset_f1": 0.031662269129287594
+    },
+    {
+      "clip": "03_Schumann_Toccata_in_C_Major_Op_7",
+      "method": "main",
+      "ref_notes": 529,
+      "est_notes": 380,
+      "seconds": 0.53,
+      "precision": 0.8026315789473685,
+      "recall": 0.5765595463137996,
+      "f1": 0.671067106710671,
+      "onset_only_f1": 0.7502750275027502,
+      "with_offset_f1": 0.15841584158415842
+    },
+    {
+      "clip": "04_Debussy_Etude_No_7_Study_in_Chromati",
+      "method": "main",
+      "ref_notes": 471,
+      "est_notes": 311,
+      "seconds": 0.44,
+      "precision": 0.8906752411575563,
+      "recall": 0.5881104033970276,
+      "f1": 0.7084398976982097,
+      "onset_only_f1": 0.7647058823529411,
+      "with_offset_f1": 0.1867007672634271
+    },
+    {
+      "clip": "05_Bach_Prelude_and_Fugue_in_E_Minor",
+      "method": "main",
+      "ref_notes": 226,
+      "est_notes": 253,
+      "seconds": 0.45,
+      "precision": 0.8379446640316206,
+      "recall": 0.9380530973451328,
+      "f1": 0.8851774530271398,
+      "onset_only_f1": 0.8977035490605428,
+      "with_offset_f1": 0.40501043841336115
+    },
+    {
+      "clip": "06_Liszt_Concert_Etude_No_2_Gnomenrei",
+      "method": "main",
+      "ref_notes": 492,
+      "est_notes": 381,
+      "seconds": 0.48,
+      "precision": 0.916010498687664,
+      "recall": 0.709349593495935,
+      "f1": 0.7995418098510882,
+      "onset_only_f1": 0.8293241695303551,
+      "with_offset_f1": 0.04581901489117984
+    },
+    {
+      "clip": "07_Liszt_Song_Transcriptions_Aufentha",
+      "method": "main",
+      "ref_notes": 438,
+      "est_notes": 345,
+      "seconds": 0.44,
+      "precision": 0.8405797101449275,
+      "recall": 0.6621004566210046,
+      "f1": 0.7407407407407408,
+      "onset_only_f1": 0.7892720306513411,
+      "with_offset_f1": 0.140485312899106
+    },
+    {
+      "clip": "08_Scarlatti_Sonata_K239",
+      "method": "main",
+      "ref_notes": 286,
+      "est_notes": 258,
+      "seconds": 0.45,
+      "precision": 0.8837209302325582,
+      "recall": 0.7972027972027972,
+      "f1": 0.8382352941176471,
+      "onset_only_f1": 0.875,
+      "with_offset_f1": 0.22794117647058826
+    },
+    {
+      "clip": "09_Beethoven_Rondo_a_capriccioso_Rage_ove",
+      "method": "main",
+      "ref_notes": 678,
+      "est_notes": 484,
+      "seconds": 0.87,
+      "precision": 0.8987603305785123,
+      "recall": 0.6415929203539823,
+      "f1": 0.748709122203098,
+      "onset_only_f1": 0.8055077452667815,
+      "with_offset_f1": 0.0378657487091222
+    },
+    {
+      "clip": "10_Schubert_Sonata_in_A_Major_D_664_I_Al",
+      "method": "main",
+      "ref_notes": 194,
+      "est_notes": 213,
+      "seconds": 0.51,
+      "precision": 0.8075117370892019,
+      "recall": 0.8865979381443299,
+      "f1": 0.8452088452088451,
+      "onset_only_f1": 0.8697788697788696,
+      "with_offset_f1": 0.15233415233415235
+    }
+  ]
+}

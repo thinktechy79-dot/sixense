@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv*/
 venv/
 *.pt
 *.pth
@@ -14,6 +15,10 @@ frontend/dist/
 
 # Datasets & temp audio
 data/
+backend/tools/music_transcription/eval_data/
+backend/tools/music_transcription/tune_data/
+backend/tools/music_transcription/slakh_tune/
+backend/tools/music_transcription/slakh_test/
 *.wav
 *.mp3
 *.flac

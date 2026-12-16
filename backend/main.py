@@ -64,6 +64,7 @@ async def predict_audio(
     tool_name: str,
     file: UploadFile = File(...),
     reference_text: Optional[str] = Form(default=None),
+    instrument_mode: str = Form(default="mix"),
 ):
     if tool_name not in TOOL_REGISTRY:
         raise HTTPException(
@@ -77,12 +78,24 @@ async def predict_audio(
         raise HTTPException(status_code=400, detail="Uploaded audio file is empty.")
 
     try:
+        keep_channels = tool.requires_multichannel or (
+            tool_name == "music_transcription" and instrument_mode != "mix"
+        )
         audio, sr = load_audio_bytes(
             raw_bytes,
-            mono=not tool.requires_multichannel,
+            mono=not keep_channels,
         )
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Failed to decode audio: {exc}")
 
-    result = tool.predict(audio, sr, reference_text=reference_text)
-    return result
+    try:
+        return tool.predict(
+            audio,
+            sr,
+            reference_text=reference_text,
+            instrument_mode=instrument_mode,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))

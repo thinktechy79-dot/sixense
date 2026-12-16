@@ -32,6 +32,7 @@ export default function App() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
   const [soundEnabled, setSoundEnabled] = useState(false);
+  const [instrumentMode, setInstrumentMode] = useState('all');
 
   const playSound = (type) => {
     if (soundEnabled) playUiSound(type);
@@ -85,6 +86,9 @@ export default function App() {
     try {
       const formData = new FormData();
       formData.append('file', audioFile);
+      if (selectedTool.id === 'music_transcription') {
+        formData.append('instrument_mode', instrumentMode);
+      }
       if (selectedTool.needsReferenceText && referenceText.trim()) {
         formData.append('reference_text', referenceText.trim());
       }
@@ -224,6 +228,28 @@ export default function App() {
                     disabled={loading}
                   />
                   <small className="field-hint">The model will compare your recording with this phrase.</small>
+                </div>
+              )}
+
+              {selectedTool.id === 'music_transcription' && (
+                <div className="instrument-mode-card">
+                  <label htmlFor="instrument-mode">Instrument separation</label>
+                  <select
+                    id="instrument-mode"
+                    value={instrumentMode}
+                    onChange={(e) => setInstrumentMode(e.target.value)}
+                    disabled={loading}
+                  >
+                    <option value="all">All separated parts (recommended)</option>
+                    <option value="piano">Piano part</option>
+                    <option value="guitar">Guitar part</option>
+                    <option value="bass">Bass part</option>
+                    <option value="vocals">Vocal part</option>
+                    <option value="mix">Full mix (no separation)</option>
+                  </select>
+                  <small className="field-hint">
+                    Separate piano, guitar, bass, vocals and other before note detection. Separation modes need the optional Demucs install; its model downloads on first use.
+                  </small>
                 </div>
               )}
 
