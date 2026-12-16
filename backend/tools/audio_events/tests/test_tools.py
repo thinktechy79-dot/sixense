@@ -111,10 +111,17 @@ def test_baby_room_tone_is_not_a_cry(baby):
         assert r.primary_label != "Baby crying" and r.details["parent_alert"] is False
 
 
-def test_empty_audio(street, baby):
-    for tool in (street, baby):
-        r = tool.predict(np.zeros(0, np.float32), SR)
-        assert r.status == "error" and r.confidence == 0.0
+@pytest.mark.parametrize("audio,sample_rate,message", [
+    (np.zeros(0, np.float32), SR, "no samples"), (np.full(SR, np.nan, np.float32), SR, "non-finite"),
+    (np.array([0.1, np.inf], np.float32), SR, "non-finite"), (np.array(["text"]), SR, "numeric"),
+    (np.ones(8, np.float32), 0, "Sample rate"), (np.ones(8, np.float32), -1, "Sample rate"),
+    (np.ones(8, np.float32), None, "Sample rate"),
+], ids=["empty", "nan", "inf", "text", "rate_0", "rate_negative", "rate_none"])
+@pytest.mark.parametrize("tool", [StreetSoundsTool, BabyAudioTool])
+def test_invalid_audio_is_an_error(tool, audio, sample_rate, message):
+    """Regression: a corrupt recording (NaN samples) used to come out as "Quiet room" or "Silence", 100% sure."""
+    r = check(tool().predict(audio, sample_rate), tool.tool_name)  # no model needed: the input is checked first
+    assert r.status == "error" and r.confidence == 0.0 and r.scores == {} and message in r.warnings[0]
 
 
 def test_missing_weights_do_not_crash(tmp_path):

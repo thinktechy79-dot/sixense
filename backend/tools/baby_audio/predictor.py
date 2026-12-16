@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from core.interface import BaseAudioTool, PredictionResult
+from tools.audio_events.audio import input_error
 
 TOOL_DIR = Path(__file__).resolve().parent
 
@@ -58,6 +59,9 @@ class BabyAudioTool(BaseAudioTool):
 
     def predict(self, audio: np.ndarray, sample_rate: int, **kwargs) -> PredictionResult:
         t0 = time.perf_counter()
+        problem = input_error(audio, sample_rate)
+        if problem:
+            return self._result("Detection unavailable", 0.0, status="error", warnings=[problem])
         if self.backbone is None and self.load_error is None:
             self.load_model()
         if self.backbone is None:
@@ -71,8 +75,6 @@ class BabyAudioTool(BaseAudioTool):
 
         cfg, sr = self.cfg, self.backbone.sample_rate
         x, warnings, info = prepare_audio(audio, sample_rate, sr, cfg["max_duration_s"])
-        if len(x) == 0:
-            return self._result("No audio", 0.0, status="error", warnings=["The recording is empty."])
         warnings.append(cfg["demo_warning"])
         duration = len(x) / sr
         windows, starts = make_windows(x, sr, cfg["window_s"], cfg["hop_s"])
