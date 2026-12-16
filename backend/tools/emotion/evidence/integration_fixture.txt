@@ -1,0 +1,1 @@
+PASS: actual FastAPI route, PredictionResult, six normalized scores, silent audio rejection, missing artifacts and health endpoint. Synthetic software fixture only.

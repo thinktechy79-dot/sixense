@@ -1,1 +1,1 @@
-from .predictor import SpeechEmotionTool
+from .predictor import SpeechEmotionTool as SpeechEmotionTool

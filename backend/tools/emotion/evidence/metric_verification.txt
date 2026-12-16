@@ -1,0 +1,6 @@
+Verified splits, predictions, selection, 18 metrics and three confusion matrices.
+          selected  val_accuracy  val_macro_f1  val_uar  test_accuracy  test_macro_f1  test_uar
+model
+svm          False       0.51517       0.50630  0.51513        0.52124        0.51341   0.51800
+cnn          False       0.48483       0.48121  0.49141        0.51138        0.50922   0.51869
+wav2vec2      True       0.72914       0.72970  0.73047        0.75341        0.75250   0.75750

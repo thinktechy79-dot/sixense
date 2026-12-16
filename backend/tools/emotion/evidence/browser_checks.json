@@ -1,0 +1,124 @@
+{
+  "health": {
+    "status": "ok",
+    "project": "SIXENSE",
+    "available_tools": [
+      "street_sounds",
+      "deepfake",
+      "baby_audio",
+      "emotion",
+      "localization",
+      "music_transcription",
+      "pronunciation"
+    ]
+  },
+  "errors": [],
+  "checks": [
+    {
+      "name": "Speech Emotion Recognition",
+      "mode": "upload1",
+      "input": "03-01-05-02-02-01-16.wav",
+      "http": 200,
+      "tool": "emotion",
+      "status": "success",
+      "label": "Angry",
+      "scores": {
+        "Angry": 0.9945321692065244,
+        "Disgust": 0.0007177490482032299,
+        "Fearful": 0.00035655390093421467,
+        "Happy": 0.002634660967838912,
+        "Neutral": 0.001340867218712363,
+        "Sad": 0.000417999657786896
+      }
+    },
+    {
+      "name": "Speech Emotion Recognition",
+      "mode": "upload2",
+      "input": "03-01-04-02-02-01-16.wav",
+      "http": 200,
+      "tool": "emotion",
+      "status": "success",
+      "label": "Sad",
+      "scores": {
+        "Angry": 0.002807314451777985,
+        "Disgust": 0.011710414429837737,
+        "Fearful": 0.0018612335764021913,
+        "Happy": 0.00700151301021004,
+        "Neutral": 0.0041212461999695395,
+        "Sad": 0.9724982783318025
+      }
+    },
+    {
+      "name": "Speech Emotion Recognition",
+      "mode": "microphone",
+      "input": "simulated microphone, WebM",
+      "http": 200,
+      "tool": "emotion",
+      "status": "success",
+      "label": "Angry",
+      "scores": {
+        "Angry": 0.9688567890361311,
+        "Disgust": 0.000578236160966954,
+        "Fearful": 0.0015913906048130452,
+        "Happy": 0.025345541901062366,
+        "Neutral": 0.0028636169118076843,
+        "Sad": 0.0007644253852187637
+      }
+    },
+    {
+      "name": "Street Sound Detection",
+      "mode": "smoke",
+      "input": "03-01-05-02-02-01-16.wav",
+      "http": 200,
+      "tool": "street_sounds",
+      "status": "success",
+      "label": "No known street sound"
+    },
+    {
+      "name": "Voice Cloning & Deepfake Detection",
+      "mode": "smoke",
+      "input": "03-01-05-02-02-01-16.wav",
+      "http": 200,
+      "tool": "deepfake",
+      "status": "prototype",
+      "label": "Bonafide (Human Speech)"
+    },
+    {
+      "name": "Baby Cry Detection",
+      "mode": "smoke",
+      "input": "03-01-05-02-02-01-16.wav",
+      "http": 200,
+      "tool": "baby_audio",
+      "status": "demo",
+      "label": "No baby crying"
+    },
+    {
+      "name": "Sound Source Localization",
+      "mode": "smoke",
+      "input": "03-01-05-02-02-01-16.wav",
+      "http": 200,
+      "tool": "localization",
+      "status": "demo",
+      "label": "0.0 deg Center"
+    },
+    {
+      "name": "Music Transcription",
+      "mode": "smoke",
+      "input": "03-01-05-02-02-01-16.wav",
+      "http": 200,
+      "tool": "music_transcription",
+      "status": "demo",
+      "label": "10 Notes Detected"
+    },
+    {
+      "name": "AI Pronunciation Coach",
+      "mode": "smoke",
+      "input": "03-01-05-02-02-01-16.wav",
+      "http": 200,
+      "tool": "pronunciation",
+      "status": "demo",
+      "label": "Signal Readiness (45/100)"
+    }
+  ],
+  "browser": "158.0.8127.0"
+}
