@@ -1,5 +1,6 @@
-# Python 3.12. Install after backend/requirements.txt.
-numpy==2.3.5
+# Install together with backend/requirements.txt. See README_SER.md for shared setup.
+# SciPy 1.17 needs >=1.26.4. Music uses NumPy 1.x. Training used 2.3.5.
+numpy>=1.26.4,<=2.3.5
 pandas==2.2.3
 scipy==1.17.0
 librosa==0.11.0
