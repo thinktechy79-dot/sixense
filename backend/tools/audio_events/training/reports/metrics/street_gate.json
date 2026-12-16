@@ -1,0 +1,100 @@
+{
+  "threshold": 0.27171212434768677,
+  "keep_target": 0.97,
+  "chosen": {
+    "1": "10.0",
+    "2": "3.0",
+    "3": "3.0",
+    "4": "10.0",
+    "5": "10.0",
+    "6": "30.0",
+    "7": "3.0",
+    "8": "10.0",
+    "9": "3.0",
+    "10": "3.0"
+  },
+  "street_kept": 0.9699954191479615,
+  "unrelated_rejected": 0.9074341914955163,
+  "per_fold": [
+    {
+      "fold": 1,
+      "street_kept": 0.979381443298969,
+      "unrelated_rejected": 0.8947368421052632
+    },
+    {
+      "fold": 2,
+      "street_kept": 0.9819819819819819,
+      "unrelated_rejected": 0.9319899244332494
+    },
+    {
+      "fold": 3,
+      "street_kept": 0.9437837837837838,
+      "unrelated_rejected": 0.9141104294478528
+    },
+    {
+      "fold": 4,
+      "street_kept": 0.9797979797979798,
+      "unrelated_rejected": 0.8909090909090909
+    },
+    {
+      "fold": 5,
+      "street_kept": 0.9786324786324786,
+      "unrelated_rejected": 0.8934426229508197
+    },
+    {
+      "fold": 6,
+      "street_kept": 0.9817739975698664,
+      "unrelated_rejected": 0.8878205128205128
+    },
+    {
+      "fold": 7,
+      "street_kept": 0.9785202863961814,
+      "unrelated_rejected": 0.918918918918919
+    },
+    {
+      "fold": 8,
+      "street_kept": 0.9863523573200993,
+      "unrelated_rejected": 0.9285714285714286
+    },
+    {
+      "fold": 9,
+      "street_kept": 0.9325980392156863,
+      "unrelated_rejected": 0.9285714285714286
+    },
+    {
+      "fold": 10,
+      "street_kept": 0.955794504181601,
+      "unrelated_rejected": 0.879154078549849
+    }
+  ],
+  "rejected_by_source": {
+    "donateacry": 0.9452954048140044,
+    "esc50": 0.8175,
+    "librispeech": 0.99625,
+    "synthetic_noise": 1.0
+  },
+  "street_kept_by_class": {
+    "air_conditioner": 0.91,
+    "car_horn": 0.9767,
+    "children_playing": 0.936,
+    "dog_bark": 0.968,
+    "drilling": 0.983,
+    "engine_idling": 0.983,
+    "gun_shot": 0.9947,
+    "jackhammer": 0.993,
+    "siren": 0.986,
+    "street_music": 0.99
+  },
+  "esc50_classes_most_often_let_through": {
+    "washing_machine": 0.9,
+    "crickets": 0.85,
+    "vacuum_cleaner": 0.7,
+    "chirping_birds": 0.675,
+    "wind": 0.6,
+    "breathing": 0.325,
+    "door_wood_creaks": 0.3,
+    "crackling_fire": 0.25
+  },
+  "synthetic_noise_rejected": 1.0,
+  "train_seconds": 497.4402342999965
+}

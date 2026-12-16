@@ -1,0 +1,22 @@
+{
+  "backbone": "Cnn14_16k",
+  "cry_audioset_index": 23,
+  "cry_threshold": 0.0041,
+  "window_s": 4.0,
+  "hop_s": 1.0,
+  "max_duration_s": 60,
+  "quiet_dbfs": -60.0,
+  "smooth_windows": 3,
+  "baby_audioset_tags": {"Babbling": 6, "Baby laughter": 17},
+  "baby_tag_threshold": 0.2,
+  "also_heard_threshold": 0.2,
+  "demo_warning": "Pretrained demo: it detects crying only and does not say why the baby is crying.",
+  "evaluation": {
+    "owner": "Anthony Tabet",
+    "mode": "pretrained demo: cry vs. not-cry only, no training",
+    "primary_metric": "cry vs. not-cry F1 on about 50 labelled sample clips",
+    "target": ">= 0.80",
+    "result": "F1 0.980 on 50 sample clips (precision 1.00, recall 0.96): target met",
+    "model_state": "PANNs CNN14 AudioSet tagger used as is (no training on Donate-a-Cry or any other data)"
+  }
+}

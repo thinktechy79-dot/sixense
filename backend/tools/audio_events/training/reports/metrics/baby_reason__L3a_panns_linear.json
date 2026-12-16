@@ -1,0 +1,122 @@
+{
+  "task": "baby_reason",
+  "model": "L3a_panns_linear",
+  "meta": {
+    "task": "baby_reason",
+    "model": "L3a_panns_linear",
+    "level": "3a",
+    "family": "PANNs CNN14 frozen + linear head",
+    "chosen": {
+      "1": "10.0",
+      "2": "30.0",
+      "3": "10.0",
+      "4": "30.0",
+      "5": "10.0"
+    },
+    "final_hp": 10.0,
+    "train_seconds": 29.51302260000375,
+    "thresholds": {},
+    "final_threshold": null,
+    "params": 10245
+  },
+  "summary": {
+    "accuracy": {
+      "mean": 0.20826403219557704,
+      "std": 0.03101787382972729
+    },
+    "macro_f1": {
+      "mean": 0.10947380818003308,
+      "std": 0.03287564369447092
+    },
+    "balanced_accuracy": {
+      "mean": 0.14343130553656872,
+      "std": 0.054728486698600455
+    }
+  },
+  "pooled": {
+    "n": 457,
+    "accuracy": 0.20787746170678337,
+    "macro_f1": 0.10918591043012775,
+    "balanced_accuracy": 0.15178883071553229,
+    "per_class": {
+      "belly_pain": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 16
+      },
+      "burping": {
+        "precision": 0.012195121951219513,
+        "recall": 0.125,
+        "f1": 0.022222222222222223,
+        "support": 8
+      },
+      "discomfort": {
+        "precision": 0.09473684210526316,
+        "recall": 0.3333333333333333,
+        "f1": 0.14754098360655737,
+        "support": 27
+      },
+      "hungry": {
+        "precision": 0.8058252427184466,
+        "recall": 0.21727748691099477,
+        "f1": 0.3422680412371134,
+        "support": 382
+      },
+      "tired": {
+        "precision": 0.02127659574468085,
+        "recall": 0.08333333333333333,
+        "f1": 0.03389830508474576,
+        "support": 24
+      }
+    },
+    "confusion": [
+      [
+        0,
+        2,
+        3,
+        7,
+        4
+      ],
+      [
+        1,
+        1,
+        0,
+        3,
+        3
+      ],
+      [
+        9,
+        4,
+        9,
+        3,
+        2
+      ],
+      [
+        65,
+        72,
+        79,
+        83,
+        83
+      ],
+      [
+        8,
+        3,
+        4,
+        7,
+        2
+      ]
+    ]
+  },
+  "clips": 457,
+  "baselines": {
+    "majority_macro_f1": {
+      "mean": 0.18213458230850238,
+      "std": 0.002003384235006359
+    },
+    "stratified_random_macro_f1": {
+      "mean": 0.19526334025287934,
+      "std": 0.001868175171040926
+    }
+  }
+}

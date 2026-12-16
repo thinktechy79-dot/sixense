@@ -1,0 +1,134 @@
+{
+  "final": "level3c_lora_for",
+  "models": [
+    {
+      "name": "level1_rf",
+      "level": "1",
+      "title": "MFCC + Random Forest",
+      "eer": {
+        "la_dev": 0.10545185695332045,
+        "la_eval": 0.15034596389049376,
+        "itw": 0.5425579280797126
+      }
+    },
+    {
+      "name": "level1_svm",
+      "level": "1",
+      "title": "MFCC + SVM",
+      "eer": {
+        "la_dev": 0.07103610675039251,
+        "la_eval": 0.10690022228483767,
+        "itw": 0.6201760324983073
+      }
+    },
+    {
+      "name": "level2_cnn",
+      "level": "2",
+      "title": "Small CNN on Mel spectrograms",
+      "eer": {
+        "la_dev": 0.006279434850863463,
+        "la_eval": 0.08518497944672815,
+        "itw": 0.5484646596202976
+      }
+    },
+    {
+      "name": "level3a_frozen",
+      "level": "3a",
+      "title": "XLS-R, not fine-tuned",
+      "eer": {
+        "la_dev": 0.0001794043774668102,
+        "la_eval": 0.002066309758617451,
+        "itw": 0.14353419092755584
+      }
+    },
+    {
+      "name": "level3a_for",
+      "level": "3a+",
+      "title": "XLS-R, not fine-tuned, two sources",
+      "eer": {
+        "la_dev": 0.0011773940345368716,
+        "la_eval": 0.008969662815816662,
+        "itw": 0.06550440081245769
+      }
+    },
+    {
+      "name": "level3b_lora",
+      "level": "3b",
+      "title": "XLS-R + LoRA",
+      "eer": {
+        "la_dev": 0.0003924646781789942,
+        "la_eval": 0.013450944245568168,
+        "itw": 0.15063406652191696
+      }
+    },
+    {
+      "name": "level3c_lora_for",
+      "level": "3c",
+      "title": "XLS-R + LoRA, two sources",
+      "eer": {
+        "la_dev": 0.0007849293563578774,
+        "la_eval": 0.010039189739413684,
+        "itw": 0.07362897765741368
+      }
+    }
+  ],
+  "per_attack_eer": {
+    "A07": 0.00040788579197825747,
+    "A08": 0.0006798096532970588,
+    "A09": 0.0,
+    "A10": 0.04033055927370076,
+    "A11": 0.0008157715839565149,
+    "A12": 0.0010876954452753163,
+    "A13": 0.0,
+    "A14": 0.0005438477226377136,
+    "A15": 0.0008157715839565149,
+    "A16": 0.001221001221001221,
+    "A17": 0.0010876954452753163,
+    "A18": 0.0002035002035002035,
+    "A19": 0.0014955812372535737
+  },
+  "verdicts": {
+    "la_dev": {
+      "accuracy": 0.9983094509740782,
+      "balanced_accuracy": 0.9917582417582418,
+      "macro_f1": 0.9953743820003805,
+      "f1_ai": 0.9990590133082403,
+      "confusion": {
+        "human_as_human": 2506,
+        "human_as_ai": 42,
+        "ai_as_human": 0,
+        "ai_as_ai": 22296
+      },
+      "uncertain_share": 0.0036628562228304684,
+      "accuracy_when_not_uncertain": 0.9993132145598513
+    },
+    "la_eval": {
+      "accuracy": 0.9889242949590803,
+      "balanced_accuracy": 0.990215309451308,
+      "macro_f1": 0.9712441597302454,
+      "f1_ai": 0.9937920453204296,
+      "confusion": {
+        "human_as_human": 7295,
+        "human_as_ai": 60,
+        "ai_as_human": 729,
+        "ai_as_ai": 63153
+      },
+      "uncertain_share": 0.017350534132543505,
+      "accuracy_when_not_uncertain": 0.9952286395908629
+    },
+    "itw": {
+      "accuracy": 0.9173668145630762,
+      "balanced_accuracy": 0.9025566670378113,
+      "macro_f1": 0.9098275322844533,
+      "f1_ai": 0.8837538733953076,
+      "confusion": {
+        "human_as_human": 19171,
+        "human_as_ai": 792,
+        "ai_as_human": 1834,
+        "ai_as_ai": 9982
+      },
+      "uncertain_share": 0.07177695962742692,
+      "accuracy_when_not_uncertain": 0.9463692453725676
+    }
+  }
+}

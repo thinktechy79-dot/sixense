@@ -1,0 +1,87 @@
+{
+  "latency_ms": {
+    "cpu": {
+      "street_sounds": {
+        "10s_clip": 418,
+        "60s_clip": 2279
+      },
+      "baby_audio": {
+        "10s_clip": 562,
+        "60s_clip": 6287
+      }
+    },
+    "cuda": {
+      "street_sounds": {
+        "10s_clip": 20,
+        "60s_clip": 173
+      },
+      "baby_audio": {
+        "10s_clip": 40,
+        "60s_clip": 253
+      }
+    }
+  },
+  "device": "cuda",
+  "street_cross_dataset_esc50": {
+    "dog": {
+      "expected": "Dog Bark",
+      "clips": 40,
+      "correct": 1.0,
+      "unknown": 0.0,
+      "top_labels": {
+        "Dog Bark": 40
+      }
+    },
+    "siren": {
+      "expected": "Siren (Emergency Vehicle)",
+      "clips": 40,
+      "correct": 0.75,
+      "unknown": 0.075,
+      "top_labels": {
+        "Car Horn": 1,
+        "Drilling": 6,
+        "No known street sound": 3,
+        "Siren (Emergency Vehicle)": 30
+      }
+    },
+    "car_horn": {
+      "expected": "Car Horn",
+      "clips": 40,
+      "correct": 0.9,
+      "unknown": 0.0,
+      "top_labels": {
+        "Air Conditioner": 2,
+        "Car Horn": 36,
+        "Engine Idling": 1,
+        "Street Music": 1
+      }
+    },
+    "engine": {
+      "expected": "Engine Idling",
+      "clips": 40,
+      "correct": 0.875,
+      "unknown": 0.025,
+      "top_labels": {
+        "Drilling": 1,
+        "Engine Idling": 35,
+        "Jackhammer": 3,
+        "No known street sound": 1
+      }
+    }
+  },
+  "baby_external_crying_baby": {
+    "clips": 40,
+    "flagged_crying": 1.0
+  },
+  "baby_decoys_false_alarm": {
+    "laughing": 0.15,
+    "coughing": 0.0,
+    "sneezing": 0.025,
+    "cat": 0.275,
+    "snoring": 0.0,
+    "breathing": 0.0,
+    "crow": 0.05,
+    "rooster": 0.05,
+    "hen": 0.05
+  }
+}

@@ -1,0 +1,10 @@
+# Extra packages to train and evaluate the deepfake tool. Python 3.12, NVIDIA GPU.
+# Install PyTorch first with the CUDA build from https://pytorch.org, then:
+#   pip install -r backend/requirements.txt -r backend/tools/deepfake/requirements.txt
+#   pip install -r backend/tools/deepfake/training/requirements-train.txt
+# Tested with torch 2.11.0+cu128 on Windows 11 (RTX 3500 Ada, 12 GB).
+pandas
+scikit-learn
+matplotlib
+pytest
+httpx
