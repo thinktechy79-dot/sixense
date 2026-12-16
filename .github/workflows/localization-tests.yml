@@ -1,0 +1,29 @@
+name: Localization tests
+
+on:
+  pull_request:
+    paths:
+      - "backend/core/interface.py"
+      - "backend/tools/localization/**"
+      - ".github/workflows/localization-tests.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/core/interface.py"
+      - "backend/tools/localization/**"
+      - ".github/workflows/localization-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy pydantic pytest
+      - run: python -m pytest tools/localization/tests -q
